@@ -1,12 +1,12 @@
 ---
-name: camunda-forja
+name: camunda-8-10
 description: "Camunda 8.10 small print that models get wrong - job leasing (withLease, INVALID_STATE, stuck leased jobs), Camunda Spring Boot Starter 8.10 upgrade (bundled Spring Boot version, legacy camunda.client.zeebe.* and zeebe.client.* properties, ObjectMapper change in 8.10.12), process instance migration plans (joining gateways, message events), centralized camunda.secrets.* secrets and SECRET_RESOLUTION_ERROR, and hasNotActivatedElements in Camunda Process Test. Use it when code, BPMN, config or questions touch any of these in Camunda 8.10."
 license: "CC BY-SA 4.0 (see LICENSE); adapted from the Camunda 8 documentation, CC BY-SA 3.0 (see NOTICE.md)"
 paths: ["**/*.bpmn", "**/*Worker.java", "**/pom.xml", "**/build.gradle*", "**/application*.y*ml", "**/application*.properties", "**/*compose*.y*ml"]
 metadata:
   framework-version: "8.10"
-  forja-revision: "1"
-  forja-version: "8.10-1"
+  forja-revision: "2"
+  forja-version: "8.10-2"
 ---
 
 # Camunda 8.10: what is easy to get wrong

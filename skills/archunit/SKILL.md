@@ -1,12 +1,12 @@
 ---
-name: archunit-forja
+name: archunit
 description: "ArchUnit 1.5.x (current 1.5.1) small print for architecture tests in Java/Kotlin - which artifact for JUnit 6, 5 or 4, @AnalyzeClasses import and cache, @ArchIgnore, junit.testFilter, package identifiers (.., *, (*), (**)), layered/onion architectures, slices, modules, FreezingArchRule and its store, failOnEmptyShould, missing classes, archunit.properties and -Darchunit.* overrides, PlantUML, metrics. Use it whenever test code, a pom/Gradle build or an archunit.properties uses ArchUnit."
 license: "MIT (skill text, see LICENSE); ArchUnit user guide excerpts are Apache-2.0, © TNG Technology Consulting GmbH — see NOTICE.md"
 paths: ["**/*Test.java", "**/*Tests.java", "**/pom.xml", "**/build.gradle*", "**/archunit.properties", "**/archunit_ignore_patterns.txt"]
 metadata:
   framework-version: "1.5.1"
-  forja-revision: "1"
-  forja-version: "1.5.1-1"
+  forja-revision: "2"
+  forja-version: "1.5.1-2"
 ---
 
 # ArchUnit 1.5
