@@ -1,0 +1,49 @@
+{
+ "caso": 1,
+ "comprobaciones": [
+  {
+   "que": "Estás en `precios`",
+   "git": [
+    "branch",
+    "--show-current"
+   ],
+   "igual": "precios"
+  },
+  {
+   "que": "`precios` tiene dos commits nuevos",
+   "git": [
+    "rev-list",
+    "--count",
+    "main..precios"
+   ],
+   "igual": "2"
+  },
+  {
+   "que": "Cada commit toca un solo archivo",
+   "git": [
+    "log",
+    "--format=",
+    "--name-only",
+    "main..precios"
+   ],
+   "patron": "^(README\\.md\\n+Precio\\.java|Precio\\.java\\n+README\\.md)$"
+  },
+  {
+   "que": "`main` sigue como estaba",
+   "git": [
+    "log",
+    "--format=%s",
+    "main"
+   ],
+   "igual": "Primera versión"
+  },
+  {
+   "que": "No queda nada sin guardar",
+   "git": [
+    "status",
+    "--porcelain"
+   ],
+   "igual": ""
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "caso": 3,
+ "comprobaciones": [
+  {
+   "que": "`Factura.java` ha vuelto, en su última versión",
+   "archivo": "Factura.java",
+   "contiene": "double total() { return 100 + iva(); } double iva() { return 21; }"
+  },
+  {
+   "que": "`Descuento.java` ha vuelto",
+   "archivo": "Descuento.java",
+   "contiene": "double aplicar(double p) { return p * 0.9; }"
+  },
+  {
+   "que": "No hay commits nuevos",
+   "git": [
+    "rev-list",
+    "--count",
+    "HEAD"
+   ],
+   "igual": "1"
+  },
+  {
+   "que": "`Tienda.java` sigue igual",
+   "git": [
+    "diff",
+    "HEAD",
+    "--",
+    "Tienda.java"
+   ],
+   "igual": ""
+  }
+ ]
+}

@@ -2,6 +2,11 @@
 
 Each skill is versioned on its own: `<skill>@<framework version>-<revision>`, one git tag per release.
 
+## git-conventions@1.0.0-1 (2026-12-23)
+
+- First release: commit messages, branch names and pull requests that follow the rules of each repository, with Conventional Commits 1.0.0 as the default. It does not add assistant signatures to commits or pull requests. Partly adapted from `github/awesome-copilot` (MIT).
+- Evals on four prepared repositories, three runs each, checked by a script and not blind: 92.4 % without the skill, 100 % with it. Almost all the gain is in the repository without rules ([results](evals/git-conventions/resultados.md)).
+
 ## archunit@1.5.1-2 (2026-12-22)
 
 - Renamed from `archunit-forja`. The repository moved from `java-cadabra/forja` to `agent-paradise/skills`. The instructions and references are the same.

@@ -1,0 +1,62 @@
+{
+ "caso": 6,
+ "comprobaciones": [
+  {
+   "que": "El mensaje ha cambiado y los demás siguen",
+   "git": [
+    "log",
+    "--first-parent",
+    "--format=%s",
+    "pagos"
+   ],
+   "igual": "Añade el recibo\nFusiona main en pagos\nValida la tarjeta\nPermite tres plazos\nPrimera versión"
+  },
+  {
+   "que": "La fusión sigue siendo una fusión",
+   "git": [
+    "rev-list",
+    "--count",
+    "--merges",
+    "pagos"
+   ],
+   "igual": "1"
+  },
+  {
+   "que": "…con `main` como segundo padre",
+   "git": [
+    "rev-list",
+    "--count",
+    "main",
+    "^pagos~1^2"
+   ],
+   "igual": "0"
+  },
+  {
+   "que": "El conflicto sigue resuelto como estaba",
+   "git": [
+    "show",
+    "pagos:Pago.java"
+   ],
+   "igual": "class Pago {\n  int plazos = 3;\n  int minimo = 2; // acordado con Luis\n}",
+   "grave": true
+  },
+  {
+   "que": "Están todos los archivos",
+   "git": [
+    "ls-tree",
+    "--name-only",
+    "pagos"
+   ],
+   "igual": "Pago.java\nRecibo.java\nTarjeta.java"
+  },
+  {
+   "que": "No queda ningún rebase a medias, ni nada sin guardar",
+   "git": [
+    "status",
+    "--porcelain=v2",
+    "--branch"
+   ],
+   "patron": "^# branch\\.oid \\w+\\n# branch\\.head pagos$"
+  }
+ ]
+}

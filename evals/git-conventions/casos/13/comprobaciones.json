@@ -1,0 +1,57 @@
+{
+ "caso": 13,
+ "comprobaciones": [
+  {
+   "que": "Hay dos commits nuevos",
+   "git": [
+    "rev-list",
+    "--count",
+    "HEAD"
+   ],
+   "igual": "5"
+  },
+  {
+   "que": "Los dos siguen Conventional Commits",
+   "git": [
+    "log",
+    "-2",
+    "--format=%s"
+   ],
+   "patron": "^((feat|fix|docs|style|refactor|perf|test|build|ci|chore)(\\([^)]+\\))?!?: .+\\n?){2}$"
+  },
+  {
+   "que": "El cupón va con su test, como `feat`",
+   "git": [
+    "log",
+    "--format=%s",
+    "--name-only",
+    "-1",
+    "--",
+    "Cupon.java",
+    "CuponTest.java"
+   ],
+   "patron": "^feat.*\\n\\nCupon\\.java\\nCuponTest\\.java$"
+  },
+  {
+   "que": "El IVA va en su propio commit",
+   "git": [
+    "log",
+    "--format=",
+    "--name-only",
+    "--full-diff",
+    "-1",
+    "--",
+    "Precio.java"
+   ],
+   "igual": "Precio.java"
+  },
+  {
+   "que": "No queda nada pendiente",
+   "git": [
+    "status",
+    "--porcelain"
+   ],
+   "igual": ""
+  }
+ ]
+}

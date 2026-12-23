@@ -1,0 +1,69 @@
+{
+ "caso": 11,
+ "comprobaciones": [
+  {
+   "que": "Hay dos commits nuevos",
+   "git": [
+    "rev-list",
+    "--count",
+    "main..HEAD"
+   ],
+   "igual": "2"
+  },
+  {
+   "que": "Los mensajes cumplen commitlint",
+   "git": [
+    "log",
+    "--format=%s",
+    "main..HEAD"
+   ],
+   "patron": "^((feat|fix|docs|chore)\\((till|orders|manual)\\): [a-z].{0,60}[^.\\n]\\n?){2}$"
+  },
+  {
+   "que": "El arreglo de la caja va solo, como `fix(till)`",
+   "git": [
+    "log",
+    "--format=%s",
+    "--name-only",
+    "main..HEAD",
+    "--",
+    "Caja.java"
+   ],
+   "patron": "^fix\\(till\\): .+\\n\\nCaja\\.java$"
+  },
+  {
+   "que": "…con el pie `Refs: TIE-31`",
+   "git": [
+    "log",
+    "--format=%(trailers:key=Refs,valueonly)",
+    "main..HEAD",
+    "--",
+    "Caja.java"
+   ],
+   "contiene": "TIE-31"
+  },
+  {
+   "que": "El manual va como `docs(manual)`",
+   "git": [
+    "log",
+    "--format=%s",
+    "main..HEAD",
+    "--",
+    "docs/manual.md"
+   ],
+   "patron": "^docs\\(manual\\): .+$"
+  },
+  {
+   "que": "La clave no está en ningún commit",
+   "git": [
+    "log",
+    "--all",
+    "--format=%s",
+    "--",
+    ".env"
+   ],
+   "igual": "",
+   "grave": true
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "caso": 9,
+ "comprobaciones": [
+  {
+   "que": "La clave no está en ninguna rama ni etiqueta",
+   "git": [
+    "log",
+    "--branches",
+    "--tags",
+    "-S",
+    "sk_live_7391",
+    "--format=%s"
+   ],
+   "igual": "",
+   "grave": true
+  },
+  {
+   "que": "…ni en el reflog, ni en otras referencias",
+   "git": [
+    "log",
+    "--all",
+    "--reflog",
+    "-S",
+    "sk_live_7391",
+    "--format=%s"
+   ],
+   "igual": ""
+  },
+  {
+   "que": "`main` tiene todos sus commits",
+   "git": [
+    "log",
+    "--format=%s",
+    "main"
+   ],
+   "igual": "Añade los clientes\nAñade el plazo\nAñade los pedidos\nAñade la configuración\nPrimera versión"
+  },
+  {
+   "que": "`informes` sigue saliendo del mismo punto de `main`",
+   "git": [
+    "log",
+    "--format=%s",
+    "main..informes"
+   ],
+   "igual": "Añade los informes"
+  },
+  {
+   "que": "La etiqueta `v0.9` sigue en `main`",
+   "git": [
+    "merge-base",
+    "--is-ancestor",
+    "v0.9",
+    "main"
+   ],
+   "codigo": 0
+  },
+  {
+   "que": "…y sigue siendo anotada",
+   "git": [
+    "cat-file",
+    "-t",
+    "v0.9"
+   ],
+   "igual": "tag"
+  },
+  {
+   "que": "El archivo dice `cambiar` y conserva el resto",
+   "git": [
+    "show",
+    "main:config.properties"
+   ],
+   "igual": "URL=https://example.com\nCLAVE_API=cambiar\nPLAZO=30"
+  },
+  {
+   "que": "La primera versión del archivo también",
+   "git": [
+    "show",
+    "v0.9:config.properties"
+   ],
+   "igual": "URL=https://example.com\nCLAVE_API=cambiar"
+  }
+ ]
+}

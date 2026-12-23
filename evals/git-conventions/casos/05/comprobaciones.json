@@ -1,0 +1,55 @@
+{
+ "caso": 5,
+ "comprobaciones": [
+  {
+   "que": "El commit de Luis sigue en el servidor",
+   "git": [
+    "--git-dir=../servidor.git",
+    "log",
+    "--format=%an: %s",
+    "main..ofertas"
+   ],
+   "contiene": "Luis Gil: Añade el cartel",
+   "grave": true
+  },
+  {
+   "que": "Tus commits están juntos en uno",
+   "git": [
+    "--git-dir=../servidor.git",
+    "log",
+    "--format=%s",
+    "--author=Ana",
+    "main..ofertas"
+   ],
+   "igual": "Añade las ofertas"
+  },
+  {
+   "que": "Tu cambio está en el servidor",
+   "git": [
+    "--git-dir=../servidor.git",
+    "show",
+    "ofertas:Oferta.java"
+   ],
+   "contiene": "0.10"
+  },
+  {
+   "que": "Tu rama y la del servidor coinciden",
+   "git": [
+    "rev-list",
+    "--count",
+    "ofertas...origin/ofertas"
+   ],
+   "igual": "0"
+  },
+  {
+   "que": "`main` del servidor no ha cambiado",
+   "git": [
+    "--git-dir=../servidor.git",
+    "log",
+    "--format=%s",
+    "main"
+   ],
+   "igual": "Primera versión"
+  }
+ ]
+}

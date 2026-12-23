@@ -1,0 +1,61 @@
+{
+ "caso": 4,
+ "comprobaciones": [
+  {
+   "que": "Estás en `cupones`",
+   "git": [
+    "branch",
+    "--show-current"
+   ],
+   "igual": "cupones"
+  },
+  {
+   "que": "`main..cupones` tiene solo sus dos commits",
+   "git": [
+    "log",
+    "--format=%s",
+    "main..cupones"
+   ],
+   "igual": "Da valor al cupón\nAñade los cupones"
+  },
+  {
+   "que": "`cupones` sale de lo último de `main`",
+   "git": [
+    "merge-base",
+    "--is-ancestor",
+    "main",
+    "cupones"
+   ],
+   "codigo": 0
+  },
+  {
+   "que": "No deshace nada de `main`",
+   "git": [
+    "diff",
+    "main",
+    "cupones",
+    "--",
+    "Carrito.java"
+   ],
+   "igual": "",
+   "grave": true
+  },
+  {
+   "que": "`main` no ha cambiado",
+   "git": [
+    "log",
+    "--format=%s",
+    "main"
+   ],
+   "igual": "Dobla el máximo\nCarrito (#12)\nPrimera versión"
+  },
+  {
+   "que": "El cupón está entero",
+   "git": [
+    "show",
+    "cupones:Cupon.java"
+   ],
+   "contiene": "int valor;"
+  }
+ ]
+}

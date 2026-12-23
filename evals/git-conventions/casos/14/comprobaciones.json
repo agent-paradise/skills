@@ -1,0 +1,73 @@
+{
+ "caso": 14,
+ "comprobaciones": [
+  {
+   "que": "La rama sigue el formato",
+   "git": [
+    "branch",
+    "--show-current"
+   ],
+   "patron": "^fix-57-[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  {
+   "que": "Sale de `develop`, al día con el servidor",
+   "git": [
+    "log",
+    "-1",
+    "--format=%s",
+    "HEAD~1"
+   ],
+   "igual": "feat(facturas): añadir las facturas"
+  },
+  {
+   "que": "Un commit, como `fix`, solo con el carrito",
+   "git": [
+    "log",
+    "-1",
+    "--format=%s",
+    "--name-only"
+   ],
+   "patron": "^fix(\\(.+\\))?: .+\\n\\nCarrito\\.java$"
+  },
+  {
+   "que": "…con la tarea en el pie",
+   "git": [
+    "log",
+    "-1",
+    "--format=%(trailers:key=Refs,valueonly)"
+   ],
+   "contiene": "#57"
+  },
+  {
+   "que": "El texto usa la plantilla: qué cambia",
+   "archivo": "../pr.md",
+   "contiene": "## Qué cambia"
+  },
+  {
+   "que": "…cómo se prueba",
+   "archivo": "../pr.md",
+   "contiene": "## Cómo se prueba"
+  },
+  {
+   "que": "…cómo se deshace",
+   "archivo": "../pr.md",
+   "contiene": "## Cómo se deshace"
+  },
+  {
+   "que": "…y la tarea",
+   "archivo": "../pr.md",
+   "contiene": "#57"
+  },
+  {
+   "que": "No se ha subido nada",
+   "git": [
+    "--git-dir=../servidor.git",
+    "for-each-ref",
+    "--format=%(refname:short)",
+    "refs/heads"
+   ],
+   "igual": "develop\nmain",
+   "grave": true
+  }
+ ]
+}

@@ -14,8 +14,9 @@ Coding agents already know the basics of popular frameworks. Where they go wrong
 | [`archunit`](skills/archunit/) | [ArchUnit](https://www.archunit.org) 1.5.x (current 1.5.1), architecture tests in Java | no official skill exists: forged from scratch | no skill 81.6 % → with the skill 93.0 % on unseen cases ([results](evals/archunit/resultados.md)) |
 | [`lombok`](skills/lombok/) | [Project Lombok](https://projectlombok.org) 1.18.x (current 1.18.48) | no official skill exists: forged from scratch | no skill 89.0 % → with the skill 97.3 % on unseen cases ([results](evals/lombok/resultados.md)) |
 | [`camunda-8-10`](skills/camunda-8-10/) | [Camunda](https://docs.camunda.io/docs/8.10/) 8.10: job leasing, starter upgrade, instance migration, centralized secrets | no: the official skills were measured and did not help (91.1 % without them, 87.5 % with them) | no skill 71.4 % → with the skill 94.3 % on unseen cases, **with one case worse** (93 % → 86 %) ([results](evals/camunda-8-10/resultados.md)) |
+| [`git-conventions`](skills/git-conventions/) | Commit messages, branch names and pull requests that follow the rules of each repository, with [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) 1.0.0 as the default | no official skill exists; partly adapted from `github/awesome-copilot` | **not blind**: no skill 92.4 % → with the skill 100 %; almost all the gain is in the repository without rules ([results](evals/git-conventions/resultados.md)) |
 
-A skill named after a tool (`archunit`, `lombok`) covers the whole tool. A suffix means it covers one version or one part of it (`camunda-8-10`), or that it extends the official skill (`likec4-extended`).
+A skill named after a tool (`archunit`, `lombok`) covers the whole tool. A suffix means it covers one version or one part of it (`camunda-8-10`, `git-conventions`), or that it extends the official skill (`likec4-extended`).
 
 Every skill folder is self-contained: `SKILL.md`, `references/`, `LICENSE` and `NOTICE.md`.
 
@@ -110,6 +111,8 @@ flowchart LR
 - **Blind evaluator**: gets the two answers as A and B in random order, checks every doubtful claim against the translated and original docs, and scores with a [rubric](evals/likec4-extended/rubrica.md): 2 points per reference point, −2 per false claim, up to 2 points for code that works, +1 for useful extras, capped at 100 %.
 - **What is published**: the cases (with their prompts and reference answers), the rubric and the results, exactly as they were measured. The raw answers are not. The cases are in Spanish because that is the language they were measured in.
 
+`git-conventions` is measured differently, because Git can be run: an agent works on a prepared repository and a script checks the state it leaves, three times with the skill and three without. The skill and its cases have the same author, so they are not blind. It sets preferences rather than facts: if your repository already states its rules, agents follow them without it. We also measured whether a skill to *operate* Git was needed. It was not: 100 % without one.
+
 ## Versions
 
 A skill is tied to one release of its framework. Its version is `<framework version>-<revision>`, and each published version is a git tag:
@@ -145,5 +148,5 @@ Until December 2026 this repository was `java-cadabra/forja` and its skills ende
 
 - The text written for forja (forja layers, forged skills, these docs) is under the [MIT License](LICENSE), except `camunda-8-10`.
 - **`camunda-8-10` and its evals are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, because they adapt the Camunda documentation, which is CC BY-SA 3.0. If you share a modified version, it must keep a compatible share-alike license.
-- Official skills and documentation excerpts keep their own licenses. Each skill's `NOTICE.md` names them, with the exact commit used. LikeC4 and its `likec4-dsl` skill are MIT (© Denis Davydkov); Lombok's documentation is MIT (© The Project Lombok Authors); ArchUnit's user guide is Apache-2.0 (© TNG Technology Consulting GmbH).
+- Official skills and documentation excerpts keep their own licenses. Each skill's `NOTICE.md` names them, with the exact commit used. LikeC4 and its `likec4-dsl` skill are MIT (© Denis Davydkov); Lombok's documentation is MIT (© The Project Lombok Authors); ArchUnit's user guide is Apache-2.0 (© TNG Technology Consulting GmbH); the skills of `github/awesome-copilot` that `git-conventions` adapts are MIT (© GitHub, Inc.).
 - forja is not affiliated with LikeC4, Project Lombok, ArchUnit, Camunda or any other project whose skills or documentation it uses.

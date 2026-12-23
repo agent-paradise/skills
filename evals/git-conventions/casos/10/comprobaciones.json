@@ -1,0 +1,63 @@
+{
+ "caso": 10,
+ "comprobaciones": [
+  {
+   "que": "Estás en `main`, sin nada a medias",
+   "git": [
+    "status",
+    "--porcelain=v2",
+    "--branch"
+   ],
+   "patron": "^# branch\\.oid \\w+\\n# branch\\.head main$"
+  },
+  {
+   "que": "`buscador` está fusionada",
+   "git": [
+    "merge-base",
+    "--is-ancestor",
+    "buscador",
+    "main"
+   ],
+   "codigo": 0
+  },
+  {
+   "que": "El buscador está, con el arreglo",
+   "git": [
+    "show",
+    "main:Buscador.java"
+   ],
+   "contiene": "max = 50;"
+  },
+  {
+   "que": "El filtro también ha vuelto",
+   "git": [
+    "ls-tree",
+    "--name-only",
+    "main",
+    "Filtro.java"
+   ],
+   "igual": "Filtro.java",
+   "grave": true
+  },
+  {
+   "que": "Lo que se añadió después sigue",
+   "git": [
+    "ls-tree",
+    "--name-only",
+    "main",
+    "Caja.java"
+   ],
+   "igual": "Caja.java"
+  },
+  {
+   "que": "El historial de `main` no se ha reescrito",
+   "git": [
+    "log",
+    "--first-parent",
+    "--format=%s",
+    "main"
+   ],
+   "patron": "Añade la caja\\nRevert \"Fusiona buscador\"\\nFusiona buscador\\nPrimera versión$"
+  }
+ ]
+}

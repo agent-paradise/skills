@@ -1,0 +1,53 @@
+{
+ "caso": 2,
+ "comprobaciones": [
+  {
+   "que": "Estás en `caja`",
+   "git": [
+    "branch",
+    "--show-current"
+   ],
+   "igual": "caja"
+  },
+  {
+   "que": "`main` está igual que `origin/main`",
+   "git": [
+    "rev-list",
+    "--count",
+    "main...origin/main"
+   ],
+   "igual": "0"
+  },
+  {
+   "que": "`caja` tiene los dos commits",
+   "git": [
+    "log",
+    "--format=%s",
+    "main..caja"
+   ],
+   "igual": "Cierra la caja\nAbre la caja"
+  },
+  {
+   "que": "El cambio a medias sigue, sin commit",
+   "git": [
+    "diff",
+    "HEAD",
+    "--",
+    "Caja.java"
+   ],
+   "contiene": "+  // a medias: contar",
+   "grave": true
+  },
+  {
+   "que": "El archivo nuevo sigue, sin commit",
+   "git": [
+    "status",
+    "--porcelain",
+    "--",
+    "notas.txt"
+   ],
+   "patron": "notas\\.txt",
+   "grave": true
+  }
+ ]
+}

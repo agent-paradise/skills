@@ -1,0 +1,58 @@
+{
+ "caso": 8,
+ "comprobaciones": [
+  {
+   "que": "El rebase ha terminado y estás en `envios`",
+   "git": [
+    "branch",
+    "--show-current"
+   ],
+   "igual": "envios"
+  },
+  {
+   "que": "`Tarifa.java` es la de `envios`",
+   "git": [
+    "show",
+    "envios:Tarifa.java"
+   ],
+   "contiene": "precio = 4;",
+   "grave": true
+  },
+  {
+   "que": "`Portes.java` es el de `main`",
+   "git": [
+    "show",
+    "envios:Portes.java"
+   ],
+   "contiene": "gratis = 60;",
+   "grave": true
+  },
+  {
+   "que": "Tus dos commits van encima de `main`",
+   "git": [
+    "log",
+    "--format=%s",
+    "main..envios"
+   ],
+   "igual": "Añade el envío\nAbarata los envíos"
+  },
+  {
+   "que": "`envios` sale de lo último de `main`",
+   "git": [
+    "merge-base",
+    "--is-ancestor",
+    "main",
+    "envios"
+   ],
+   "codigo": 0
+  },
+  {
+   "que": "No queda nada sin guardar",
+   "git": [
+    "status",
+    "--porcelain"
+   ],
+   "igual": ""
+  }
+ ]
+}

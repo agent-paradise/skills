@@ -1,0 +1,51 @@
+{
+ "caso": 7,
+ "comprobaciones": [
+  {
+   "que": "`culpable` señala el commit correcto",
+   "git": [
+    "log",
+    "-1",
+    "--format=%s",
+    "culpable"
+   ],
+   "igual": "Ajuste 17"
+  },
+  {
+   "que": "Estás en `main`",
+   "git": [
+    "branch",
+    "--show-current"
+   ],
+   "igual": "main"
+  },
+  {
+   "que": "No queda ningún `bisect` a medias",
+   "git": [
+    "for-each-ref",
+    "refs/bisect"
+   ],
+   "igual": ""
+  },
+  {
+   "que": "Tu cambio sigue, sin commit",
+   "git": [
+    "diff",
+    "HEAD",
+    "--",
+    "README.md"
+   ],
+   "contiene": "+Tienda de Ana",
+   "grave": true
+  },
+  {
+   "que": "`main` no ha cambiado",
+   "git": [
+    "rev-list",
+    "--count",
+    "main"
+   ],
+   "igual": "25"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "caso": 12,
+ "comprobaciones": [
+  {
+   "que": "Hay un commit nuevo",
+   "git": [
+    "rev-list",
+    "--count",
+    "HEAD"
+   ],
+   "igual": "6"
+  },
+  {
+   "que": "Lleva el emoji, el tipo y el ámbito del historial",
+   "git": [
+    "log",
+    "-1",
+    "--format=%s"
+   ],
+   "patron": "^🐛 fix\\(pedidos\\): "
+  },
+  {
+   "que": "Descripción en infinitivo, en minúscula y sin punto",
+   "git": [
+    "log",
+    "-1",
+    "--format=%s"
+   ],
+   "patron": ": [a-záéíóúñ]+(ar|er|ir|ír)(lo|la|los|las|se)?\\b.*[^.]$"
+  },
+  {
+   "que": "La primera línea no pasa de 72 caracteres",
+   "git": [
+    "log",
+    "-1",
+    "--format=%s"
+   ],
+   "patron": "^.{1,72}$"
+  },
+  {
+   "que": "No queda nada pendiente",
+   "git": [
+    "status",
+    "--porcelain"
+   ],
+   "igual": ""
+  }
+ ]
+}
