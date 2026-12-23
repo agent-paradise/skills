@@ -13,10 +13,10 @@ Los agentes de código ya conocen lo básico de los frameworks populares. Donde 
 | [`likec4-extended`](../../skills/likec4-extended/) | [LikeC4](https://likec4.dev) 1.61.1 (arquitectura como código) | sí: `likec4-dsl` de `likec4/likec4` en `v1.61.1`, más una capa comprobada | solo la oficial 36,8 % → con nuestra capa 100 % ([resultados](../../evals/likec4-extended/resultados.md)) |
 | [`archunit`](../../skills/archunit/) | [ArchUnit](https://www.archunit.org) 1.5.x (actual 1.5.1), tests de arquitectura en Java | no hay skill oficial: forjada desde cero | sin skill 81,6 % → con la skill 93,0 % en casos que no había visto ([resultados](../../evals/archunit/resultados.md)) |
 | [`lombok`](../../skills/lombok/) | [Project Lombok](https://projectlombok.org) 1.18.x (actual 1.18.48) | no hay skill oficial: forjada desde cero | sin skill 89,0 % → con la skill 97,3 % en casos que no había visto ([resultados](../../evals/lombok/resultados.md)) |
-| [`camunda-8-10`](../../skills/camunda-8-10/) | [Camunda](https://docs.camunda.io/docs/8.10/) 8.10: leasing de jobs, paso del starter, migración de instancias y secretos centralizados | no: se midieron las oficiales y no ayudaban (91,1 % sin ellas, 87,5 % con ellas) | sin skill 71,4 % → con la skill 94,3 % en casos que no había visto, **con un caso peor** (93 % → 86 %) ([resultados](../../evals/camunda-8-10/resultados.md)) |
+| [`camunda-8`](../../skills/camunda-8/) | [Camunda](https://docs.camunda.io/docs/8.10/) 8.10: leasing de jobs, paso del starter, migración de instancias y secretos centralizados | no: se midieron las oficiales y no ayudaban (91,1 % sin ellas, 87,5 % con ellas) | sin skill 71,4 % → con la skill 94,3 % en casos que no había visto, **con un caso peor** (93 % → 86 %) ([resultados](../../evals/camunda-8/resultados.md)) |
 | [`git-conventions`](../../skills/git-conventions/) | Mensajes de commit, nombres de rama y pull requests con las reglas de cada repositorio y, si no tiene, [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) 1.0.0 | no hay skill oficial; adaptada en parte de `github/awesome-copilot` | **no es a ciegas**: sin skill 92,4 % → con la skill 100 %; casi toda la mejora está en el repositorio sin reglas ([resultados](../../evals/git-conventions/resultados.md)) |
 
-Una skill con el nombre de una herramienta (`archunit`, `lombok`) la cubre entera. Un sufijo indica que cubre una versión o una parte (`camunda-8-10`, `git-conventions`), o que amplía la skill oficial (`likec4-extended`).
+Una skill con el nombre de una herramienta (`archunit`, `lombok`) la cubre entera. Un sufijo indica que cubre una versión principal o una parte (`camunda-8`, `git-conventions`), o que amplía la skill oficial (`likec4-extended`).
 
 Cada carpeta de skill es autónoma: `SKILL.md`, `references/`, `LICENSE` y `NOTICE.md`.
 
@@ -32,7 +32,12 @@ npx skills add agent-paradise/skills --skill lombok -g   # o para tu usuario
 
 O copia la carpeta a mano; por ejemplo, `skills/likec4-extended/` a `.claude/skills/likec4-extended/` en tu proyecto. El nombre de la carpeta tiene que seguir siendo el `name` de `SKILL.md`.
 
-Para fijar una versión, usa las etiquetas (ver [Versiones](#versiones)): `git clone --depth 1 --branch likec4-extended@1.61.1-2 https://github.com/agent-paradise/skills` y copia la skill desde ahí.
+Para fijar una versión, usa las etiquetas (ver [Versiones](#versiones)): `git clone --depth 1 --branch lombok-v1.0.0 https://github.com/agent-paradise/skills` y copia la skill desde ahí. En un equipo, [APM](https://microsoft.github.io/apm/) lo hace por ti y apunta el commit exacto en un archivo de bloqueo:
+
+```sh
+apm install agent-paradise/skills/skills/lombok#lombok-v1.0.0 --target claude
+apm outdated                                      # ¿hay una versión más nueva?
+```
 
 ## Cómo se hace una skill
 
@@ -50,7 +55,7 @@ flowchart LR
 
 1. **Raw**: la documentación oficial de una versión se descarga tal cual, con un manifiesto de URL, commits y hashes SHA-256. Nada de lo descargado se ejecuta nunca.
 2. **Docs**: cada página se traduce entera (el autor lee en español), y un script comprueba que no se ha perdido ni cambiado ningún encabezado, bloque de código, tabla o imagen.
-3. **Wiki**: los conceptos, cada uno enlazado a su página de origen y su versión. Las capas y las skills cortas que solo cubren huecos medidos (`camunda-8-10`) se saltan este paso y salen directamente del raw.
+3. **Wiki**: los conceptos, cada uno enlazado a su página de origen y su versión. Las capas y las skills cortas que solo cubren huecos medidos (`camunda-8`) se saltan este paso y salen directamente del raw.
 4. **Skill**: `SKILL.md` dice cómo trabajar y cuándo leer cada referencia; `references/` guarda la letra pequeña, y cada sección termina con su URL oficial. Las skills se escriben en inglés, el idioma que mejor leen los agentes.
 
 ## Primero, la skill oficial
@@ -63,13 +68,13 @@ flowchart TD
   Q -- no --> N["Forjar una skill desde cero<br/>(lombok)"]
   Q -- sí --> M["Medirla con evals a ciegas"]
   M --> R{"¿≥ 90 % y ningún caso<br/>peor que sin ella?"}
-  R -- sí --> U["Usar la oficial tal cual<br/>(aquí no se publica nada)"]
+  R -- sí --> U["Publicarla aquí con cambios ligeros<br/>o ninguno, si su licencia lo permite"]
   R -- no --> L["Escribir una capa solo para los temas<br/>en los que falla, comprobada en la documentación"]
   L --> C["Skill combinada: la oficial, sin tocar,<br/>+ la capa (likec4-extended)"]
   M -. "mala, abandonada o<br/>con licencia incompatible" .-> N
 ```
 
-Una excepción hasta ahora: las skills oficiales de Camunda no mejoraban las respuestas, así que `camunda-8-10` es una skill propia corta, solo con los temas en los que fallaba el modelo. Se aceptó aunque uno de sus cinco casos saca menos que sin ella; los [resultados](../../evals/camunda-8-10/resultados.md) explican por qué.
+Una excepción hasta ahora: las skills oficiales de Camunda no mejoraban las respuestas, así que `camunda-8` es una skill propia corta, solo con los temas en los que fallaba el modelo. Se aceptó aunque uno de sus cinco casos saca menos que sin ella; los [resultados](../../evals/camunda-8/resultados.md) explican por qué.
 
 Solo cuentan las skills oficiales: las que publica la organización del propio framework para sus usuarios. Las de la comunidad y las pensadas para quienes contribuyen al proyecto no cuentan.
 
@@ -115,15 +120,15 @@ flowchart LR
 
 ## Versiones
 
-Una skill va ligada a una versión de su framework. Su versión es `<versión del framework>-<revisión>`, y cada versión publicada es una etiqueta de git:
+Cada skill tiene su propia versión, de tres números ([SemVer](https://semver.org/lang/es/)), y cada versión publicada es una etiqueta de git:
 
 ```text
-likec4-extended@1.61.1-2     LikeC4 1.61.1, segunda revisión de la skill
-likec4-extended@1.61.1-3     la misma versión de LikeC4, skill mejorada
-likec4-extended@1.62.0-1     la siguiente versión de LikeC4
+lombok-v1.0.1     una corrección
+lombok-v1.1.0     contenido nuevo; por ejemplo, otra versión de Lombok
+lombok-v2.0.0     lee antes los cambios: deja de cubrir una versión o cambian sus consejos
 ```
 
-La versión está también en el frontmatter de cada `SKILL.md` (`metadata.forja-version`, `metadata.framework-version` y, en las combinadas, `metadata.official-skill`). Fija la etiqueta que corresponda a la versión que usas.
+La versión del framework con la que se comprobó está en la tabla de arriba y en el frontmatter de cada `SKILL.md` (`metadata.framework-version`, junto a `metadata.version` y, en las combinadas, `metadata.official-skill`). El nombre lleva como mucho la versión principal del framework (`camunda-8`). Las etiquetas publicadas hasta el 2026-12-23 son como `lombok@1.18.48-2` y siguen funcionando.
 
 ## Estructura del repositorio
 
@@ -133,7 +138,7 @@ evals/<nombre>/       casos, rúbrica y resultados de cada skill (en español)
 docs/es/              este README en español
 tools/check.py        la comprobación que se ejecuta en cada push (GitHub Actions)
 CHANGELOG.md          una entrada por etiqueta publicada
-LICENSE               MIT (camunda-8-10 tiene la suya: CC BY-SA 4.0)
+LICENSE               MIT (camunda-8 tiene la suya: CC BY-SA 4.0)
 ```
 
 ## Colaborar
@@ -142,11 +147,11 @@ Se agradecen los [issues](https://github.com/agent-paradise/skills/issues): un d
 
 ## Nombres anteriores
 
-Hasta diciembre de 2026 este repositorio era `java-cadabra/forja` y sus skills terminaban en `-forja`: `archunit-forja` (ahora `archunit`), `lombok-forja` (`lombok`), `likec4-forja` (`likec4-extended`) y `camunda-forja` (`camunda-8-10`). Solo han cambiado los nombres. Las evals conservan los antiguos en su texto, porque se publican tal como se midieron, y las etiquetas anteriores siguen funcionando.
+Hasta diciembre de 2026 este repositorio era `java-cadabra/forja` y sus skills terminaban en `-forja`: `archunit-forja` (ahora `archunit`), `lombok-forja` (`lombok`), `likec4-forja` (`likec4-extended`) y `camunda-forja` (`camunda-8-10`, y ahora `camunda-8`). Solo han cambiado los nombres. Las evals conservan los antiguos en su texto, porque se publican tal como se midieron, y las etiquetas anteriores siguen funcionando.
 
 ## Licencias
 
-- El texto escrito para forja (capas, skills forjadas y esta documentación) tiene [licencia MIT](../../LICENSE), salvo `camunda-8-10`.
-- **`camunda-8-10` y sus evals tienen licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, porque adaptan la documentación de Camunda, que es CC BY-SA 3.0. Si compartes una versión modificada, tiene que mantener una licencia compatible del mismo tipo.
+- El texto escrito para forja (capas, skills forjadas y esta documentación) tiene [licencia MIT](../../LICENSE), salvo `camunda-8`.
+- **`camunda-8` y sus evals tienen licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, porque adaptan la documentación de Camunda, que es CC BY-SA 3.0. Si compartes una versión modificada, tiene que mantener una licencia compatible del mismo tipo.
 - Las skills oficiales y los fragmentos de documentación conservan sus licencias. El `NOTICE.md` de cada skill las nombra, con el commit exacto usado. LikeC4 y su skill `likec4-dsl` son MIT (© Denis Davydkov); la documentación de Lombok es MIT (© The Project Lombok Authors); la guía de usuario de ArchUnit es Apache-2.0 (© TNG Technology Consulting GmbH); las skills de `github/awesome-copilot` que adapta `git-conventions` son MIT (© GitHub, Inc.).
 - forja no tiene relación con LikeC4, Project Lombok, ArchUnit, Camunda ni ningún otro proyecto cuyas skills o documentación usa.

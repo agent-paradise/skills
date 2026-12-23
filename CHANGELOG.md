@@ -1,6 +1,27 @@
 # Changelog
 
-Each skill is versioned on its own: `<skill>@<framework version>-<revision>`, one git tag per release.
+Each skill has its own [semantic version](https://semver.org/) and one git tag per release: `<skill>-v<version>`. Until 2026-12-23 the tags were `<skill>@<framework version>-<revision>`; they still work.
+
+## git-conventions-v1.0.0 (2026-12-23)
+
+- New version numbers, described at the top of this file. Same instructions and references as `git-conventions@1.0.0-1`.
+
+## archunit-v1.0.0 (2026-12-23)
+
+- New version numbers, described at the top of this file. Same instructions and references as `archunit@1.5.1-2`, checked against ArchUnit 1.5.1.
+
+## lombok-v1.0.0 (2026-12-23)
+
+- New version numbers, described at the top of this file. Same instructions and references as `lombok@1.18.48-2`, checked against Lombok 1.18.48.
+
+## likec4-extended-v1.0.0 (2026-12-23)
+
+- New version numbers, described at the top of this file. Same instructions and references as `likec4-extended@1.61.1-2`, checked against LikeC4 1.61.1.
+
+## camunda-8-v1.0.0 (2026-12-23)
+
+- New version numbers, described at the top of this file. Same instructions and references as `camunda-8-10@8.10-2`, checked against Camunda 8.10.
+- Renamed from `camunda-8-10`: names carry at most the major version, so the next Camunda 8 minors will update this skill instead of adding another one.
 
 ## git-conventions@1.0.0-1 (2026-12-23)
 
@@ -26,7 +47,7 @@ Each skill is versioned on its own: `<skill>@<framework version>-<revision>`, on
 ## camunda-forja@8.10-1 (2026-12-13)
 
 - First release, for Camunda 8.10: a short skill with only the topics where answers failed (job leasing, Spring Boot starter upgrade, process instance migration, centralized secrets, one Camunda Process Test assertion). The official Camunda skills (`camunda/skills` at commit `95b1455`) were measured first and did not improve the answers, so they are not included.
-- Blind evals: 71.4 % without the skill, 94.3 % with it on five cases it had not seen. One case scored lower with the skill, 86 % against 93 % ([results](evals/camunda-8-10/resultados.md)).
+- Blind evals: 71.4 % without the skill, 94.3 % with it on five cases it had not seen. One case scored lower with the skill, 86 % against 93 % ([results](evals/camunda-8/resultados.md)).
 - License: CC BY-SA 4.0, unlike the other skills, because it adapts CC BY-SA 3.0 documentation.
 
 ## archunit-forja@1.5.1-1 (2026-12-12)

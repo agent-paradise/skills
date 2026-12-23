@@ -4,9 +4,8 @@ description: "Lombok 1.18.x (current 1.18.48) small print: what each annotation 
 license: "MIT (skill text, see LICENSE); Lombok documentation excerpts are MIT, © The Project Lombok Authors — see NOTICE.md"
 paths: ["**/*.java", "**/pom.xml", "**/build.gradle", "**/build.gradle.kts", "**/lombok.config"]
 metadata:
+  version: "1.0.0"
   framework-version: "1.18.48"
-  forja-revision: "2"
-  forja-version: "1.18.48-2"
 ---
 
 # Lombok 1.18

@@ -4,9 +4,8 @@ description: "ArchUnit 1.5.x (current 1.5.1) small print for architecture tests 
 license: "MIT (skill text, see LICENSE); ArchUnit user guide excerpts are Apache-2.0, © TNG Technology Consulting GmbH — see NOTICE.md"
 paths: ["**/*Test.java", "**/*Tests.java", "**/pom.xml", "**/build.gradle*", "**/archunit.properties", "**/archunit_ignore_patterns.txt"]
 metadata:
+  version: "1.0.0"
   framework-version: "1.5.1"
-  forja-revision: "2"
-  forja-version: "1.5.1-2"
 ---
 
 # ArchUnit 1.5

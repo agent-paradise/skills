@@ -4,9 +4,8 @@ description: "LikeC4 1.61.1: the official likec4-dsl skill plus a verified layer
 license: "MIT (forja layer, see LICENSE); the official likec4-dsl skill and the LikeC4 documentation excerpts are MIT, © Denis Davydkov — see NOTICE.md"
 paths: ["**/*.c4", "**/*.likec4", "**/likec4.config.*", "**/.likec4.config.json", "**/.likec4rc", "**/.github/workflows/*.yml"]
 metadata:
+  version: "1.0.0"
   framework-version: "1.61.1"
-  forja-revision: "2"
-  forja-version: "1.61.1-2"
   official-skill: "likec4/likec4/skills/likec4-dsl@v1.61.1"
 ---
 

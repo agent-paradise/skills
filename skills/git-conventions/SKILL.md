@@ -3,9 +3,8 @@ name: git-conventions
 description: "Commit messages, branch names and pull requests that follow the repository's own conventions, with sensible defaults (Conventional Commits, one logical change per commit) when it has none. Use it when committing, naming or creating a branch, writing or opening a pull request, or answering its review."
 license: "MIT (see LICENSE); partly adapted from github/awesome-copilot, MIT, Copyright GitHub, Inc. (see NOTICE.md)"
 metadata:
+  version: "1.0.0"
   framework-version: "1.0.0"
-  forja-revision: "1"
-  forja-version: "1.0.0-1"
 ---
 
 # Git conventions
