@@ -12,6 +12,7 @@ status: draft
 # Evals de Camunda
 
 - Plan: qué se mide, los 9 casos propuestos y el coste (aprobado por el autor el 2026-12-13)
+- [Plan de la iteración 3](plan-iteracion-3.md): las cuatro oficiales de BPMN, FEEL, tests y desarrollo, corregidas ejecutando (medidas: 100 % sin skill y con ellas)
 - [Rúbrica](rubrica.md)
 - [Resultados](resultados.md) (iteración 1: 91,1 % sin skill y 87,5 % con las oficiales; iteración 2: de 71,4 % a 94,3 % con `camunda-8`, pero C11 baja; adoptada tal cual)
 

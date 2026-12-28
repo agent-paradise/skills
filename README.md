@@ -14,9 +14,13 @@ Coding agents already know the basics of popular frameworks. Where they go wrong
 | [`archunit`](skills/archunit/) | [ArchUnit](https://www.archunit.org) 1.5.x (current 1.5.1), architecture tests in Java | no official skill exists: forged from scratch | no skill 81.6 % → with the skill 93.0 % on unseen cases ([results](evals/archunit/resultados.md)) |
 | [`lombok`](skills/lombok/) | [Project Lombok](https://projectlombok.org) 1.18.x (current 1.18.48) | no official skill exists: forged from scratch | no skill 89.0 % → with the skill 97.3 % on unseen cases ([results](evals/lombok/resultados.md)) |
 | [`camunda-8`](skills/camunda-8/) | [Camunda](https://docs.camunda.io/docs/8.10/) 8.10: job leasing, starter upgrade, instance migration, centralized secrets | no: the official skills were measured and did not help (91.1 % without them, 87.5 % with them) | no skill 71.4 % → with the skill 94.3 % on unseen cases, **with one case worse** (93 % → 86 %) ([results](evals/camunda-8/resultados.md)) |
+| [`camunda-8-bpmn`](skills/camunda-8-bpmn/) | Camunda 8.10: writing, changing and reviewing executable BPMN diagrams | no: the official `camunda-bpmn` was measured and did not raise the score | **not blind**, same score: 100 % without a skill, with the official one and with this one, on three cases; 19 % fewer tokens than the official one in a single run ([results](evals/camunda-8-bpmn/resultados.md)) |
+| [`camunda-8-feel`](skills/camunda-8-feel/) | Camunda 8.10: FEEL expressions that survive missing data, lists and dates | no: the official `camunda-feel` was measured and did not raise the score | **not blind**, same score: 100 % without a skill, with the official one and with this one, on two cases; 12 % fewer tokens than the official one in a single run ([results](evals/camunda-8-feel/resultados.md)) |
+| [`camunda-8-process-test`](skills/camunda-8-process-test/) | Camunda 8.10: process tests in Java or JSON that fail when the process is broken | no: the official `camunda-process-test` was measured and did not raise the score | **not blind**, same score: 100 % without a skill, with the official one and with this one, on two cases; 11 % fewer tokens than the official one in a single run ([results](evals/camunda-8-process-test/resultados.md)) |
+| [`camunda-8-development`](skills/camunda-8-development/) | Camunda 8.10: choosing between connector, template, job worker and AI agent | no: the official `camunda-development` was measured and did not raise the score | same score: 100 % without a skill, with the official one and with this one, on one case; 6 % fewer tokens than the official one in a single run ([results](evals/camunda-8-development/resultados.md)) |
 | [`git-conventions`](skills/git-conventions/) | Commit messages, branch names and pull requests that follow the rules of each repository, with [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) 1.0.0 as the default | no official skill exists; partly adapted from `github/awesome-copilot` | **not blind**: no skill 92.4 % → with the skill 100 %; almost all the gain is in the repository without rules ([results](evals/git-conventions/resultados.md)) |
 
-A skill named after a tool (`archunit`, `lombok`) covers the whole tool. A suffix means it covers one major version or one part of it (`camunda-8`, `git-conventions`), or that it extends the official skill (`likec4-extended`).
+A skill named after a tool (`archunit`, `lombok`) covers the whole tool. A suffix means it covers one major version or one part of it (`camunda-8`, `camunda-8-bpmn`, `git-conventions`), or that it extends the official skill (`likec4-extended`).
 
 Every skill folder is self-contained: `SKILL.md`, `references/`, `LICENSE` and `NOTICE.md`.
 
@@ -55,7 +59,7 @@ flowchart LR
 
 1. **Raw**: the official documentation of one release is downloaded as it is, with a manifest of URLs, commits and SHA-256 hashes. Nothing downloaded is ever executed.
 2. **Docs**: every page is translated in full (the author reads in Spanish), and a script checks that no heading, code block, table or image was lost or changed.
-3. **Wiki**: the concepts, each linked to its source page and version. Layers and short skills that only cover measured gaps (`camunda-8`) skip this step and come straight from the raw docs.
+3. **Wiki**: the concepts, each linked to its source page and version. Layers and short skills that only cover measured gaps (`camunda-8`), and the other four Camunda skills, skip this step and come straight from the raw docs.
 4. **Skill**: `SKILL.md` says how to work and when to read each reference; `references/` hold the small print, each section ending with its official URL. Skills are written in English, the language agents read best.
 
 ## Official skills first
@@ -74,7 +78,7 @@ flowchart TD
   M -. "bad, abandoned or<br/>incompatible license" .-> N
 ```
 
-One exception so far: the official Camunda skills did not improve the answers, so `camunda-8` is a short skill of its own with only the topics where the model failed. It was accepted even though one of its five cases scored lower than without it; the [results](evals/camunda-8/resultados.md) say why.
+The exceptions so far are the Camunda skills. The official ones did not improve the answers, so `camunda-8` is a short skill of its own with only the topics where the model failed. It was accepted even though one of its five cases scored lower than without it; the [results](evals/camunda-8/resultados.md) say why. For BPMN, FEEL, process tests and integration choices, the model already scored 100 % without any skill, so by this rule none was needed. The author wrote the other four anyway, to gather in short texts what was checked on the engine and to spend less than with the official ones. **They do not raise the score**, and they were written knowing the cases, so their results only show that nothing gets worse.
 
 Only official skills count: those published by the framework's own organization for its users. Community skills and skills meant for the project's contributors do not.
 
@@ -116,6 +120,8 @@ flowchart LR
 - **Blind evaluator**: gets the two answers as A and B in random order, checks every doubtful claim against the translated and original docs, and scores with a [rubric](evals/likec4-extended/rubrica.md): 2 points per reference point, −2 per false claim, up to 2 points for code that works, +1 for useful extras, capped at 100 %.
 - **What is published**: the cases (with their prompts and reference answers), the rubric and the results, exactly as they were measured. The raw answers are not. The cases are in Spanish because that is the language they were measured in.
 
+`camunda-8-bpmn`, `camunda-8-feel` and `camunda-8-process-test` are checked by running the answers on Camunda 8.10.14, one run per skill. `camunda-8-development` was scored by a blind evaluator.
+
 `git-conventions` is measured differently, because Git can be run: an agent works on a prepared repository and a script checks the state it leaves, three times with the skill and three without. The skill and its cases have the same author, so they are not blind. It sets preferences rather than facts: if your repository already states its rules, agents follow them without it. We also measured whether a skill to *operate* Git was needed. It was not: 100 % without one.
 
 ## Versions
@@ -138,7 +144,7 @@ evals/<name>/         cases, rubric and results of each skill (in Spanish)
 docs/es/              this README in Spanish
 tools/check.py        the check that runs on every push (GitHub Actions)
 CHANGELOG.md          one entry per release tag
-LICENSE               MIT (camunda-8 has its own: CC BY-SA 4.0)
+LICENSE               MIT (the Camunda skills have their own: CC BY-SA 4.0)
 ```
 
 ## Contributing
@@ -151,7 +157,7 @@ Until December 2026 this repository was `java-cadabra/forja` and its skills ende
 
 ## Licenses
 
-- The text written for forja (forja layers, forged skills, these docs) is under the [MIT License](LICENSE), except `camunda-8`.
-- **`camunda-8` and its evals are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, because they adapt the Camunda documentation, which is CC BY-SA 3.0. If you share a modified version, it must keep a compatible share-alike license.
+- The text written for forja (forja layers, forged skills, these docs) is under the [MIT License](LICENSE), except the Camunda skills.
+- **`camunda-8`, `camunda-8-bpmn`, `camunda-8-feel`, `camunda-8-process-test`, `camunda-8-development` and their evals are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, because they adapt the Camunda documentation, which is CC BY-SA 3.0. If you share a modified version, it must keep a compatible share-alike license.
 - Official skills and documentation excerpts keep their own licenses. Each skill's `NOTICE.md` names them, with the exact commit used. LikeC4 and its `likec4-dsl` skill are MIT (© Denis Davydkov); Lombok's documentation is MIT (© The Project Lombok Authors); ArchUnit's user guide is Apache-2.0 (© TNG Technology Consulting GmbH); the skills of `github/awesome-copilot` that `git-conventions` adapts are MIT (© GitHub, Inc.).
 - forja is not affiliated with LikeC4, Project Lombok, ArchUnit, Camunda or any other project whose skills or documentation it uses.

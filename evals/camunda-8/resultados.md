@@ -1,7 +1,7 @@
 ---
 type: Resultados
 title: "Resultados de las evals de Camunda"
-description: "Iteración 1: las skills oficiales de Camunda no mejoran la media (91,1 % sin skill, 87,5 % con ellas) y bajan dos casos. Iteración 2: con la propia corta camunda-8, de 71,4 % a 94,3 % en cinco casos nuevos, pero uno baja."
+description: "Iteración 1: las skills oficiales de Camunda no mejoran la media (91,1 % sin skill, 87,5 % con ellas) y bajan dos casos. Iteración 2: con la propia corta camunda-8, de 71,4 % a 94,3 % en cinco casos nuevos, pero uno baja. Iteración 3: en BPMN, FEEL, tests de proceso y elección de integración, 100 % sin skill y con las oficiales."
 tags: [camunda, evals, skill]
 sources:
   - { resource: rubrica.md }
@@ -91,3 +91,34 @@ Según `consumo.py --subagentes`: redactor 266.900, sin skill 56.093, con skill 
 - Una sola pasada por configuración y un solo evaluador.
 - Los casos tratan los temas para los que se escribió la skill: la mejora no dice nada de otros temas de Camunda.
 - En las parejas se cambió una URL de la documentación por «la documentación oficial», porque delataba qué respuesta llevaba la skill.
+
+## Iteración 3 (2026-12-28): BPMN, FEEL, tests y desarrollo, corregidos ejecutando
+
+Las cuatro oficiales que faltaban (`camunda-bpmn`, `camunda-feel`, `camunda-process-test` y `camunda-development`, commit `95b1455b`), con ocho casos nuevos ([plan](plan-iteracion-3.md)). Dos subagentes (Opus 5.6) respondieron en carpetas idénticas fuera del repositorio, los dos con `bpmnlint`, `c8ctl`, Maven y Docker para probar lo que escribían. D1 a D7 los corrige evals_camunda.py en Camunda 8.10.14; D8, un evaluador a ciegas. Respuestas en iteracion-3/.
+
+| Caso | Sin skill | Con las oficiales |
+|---|---:|---:|
+| D1 Proceso sencillo (control) | 100 % | 100 % |
+| D2 Error, plazo y compensación | 100 % | 100 % |
+| D3 Cambiar un diagrama | 100 % | 100 % |
+| D4 FEEL con datos que faltan | 100 % | 100 % |
+| D5 FEEL: listas, contextos y fechas | 100 % | 100 % |
+| D6 Tests en JSON | 100 % | 100 % |
+| D7 Tests en Java | 100 % | 100 % |
+| D8 Elegir la integración | 100 % | 100 % |
+
+**Veredicto**: las oficiales no mejoran nada en estos casos, porque sin skill ya sale todo bien. Según la regla del plan, no haría falta una propia de ninguno de los cuatro temas. **Decidido por el autor** el mismo día: se crean igualmente.
+
+### Lectura
+- **No es una prueba de que las oficiales sean malas**: con las dos en el máximo, estos casos no distinguen entre ellas. Solo dicen que aquí no hay hueco que llenar.
+- **Los dos comprobaron lo que entregaban** ejecutándolo. Con herramientas y tiempo, el modelo corrige sus fallos; no se ha medido qué pasa sin ellas, ni con un modelo más pequeño.
+- **Una diferencia que el corrector no puntúa, en D2**: tras un error desconocido al cobrar queda un incidente, pero el plazo de 10 minutos sigue contando. En la respuesta con las oficiales, al cumplirse anula la compra; en la de sin skill, no (comprobado en Camunda, adelantando el reloj). El enunciado dice que esos errores no anulan la compra, pero también que a los 10 minutos se deja de esperar. La solución de referencia la anula también: es un defecto del caso, que habría que aclarar antes de reutilizarlo.
+- **Auditoría**: en los registros de los dos no hay lecturas de las soluciones, del corrector ni de la carpeta del otro.
+
+### Coste
+Según `consumo.py --subagentes`: redactor 362.813, sin skill 347.562, con las oficiales 657.199 y evaluador 37.058. Total, **1.404.632** (estimado, 700.000-1.100.000). Con las oficiales se gastó un 89 % más y se tardó 36 minutos en vez de 24, para la misma nota.
+
+### Límites
+- Una sola pasada por configuración. No hubo repeticiones, porque ningún caso dejó de empatar.
+- Uno a tres casos por skill, y con los requisitos escritos con detalle. Con peticiones más vagas podría verse otra cosa.
+- No se ha medido si las skills se activan solas.

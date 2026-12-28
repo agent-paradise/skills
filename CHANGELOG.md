@@ -2,6 +2,26 @@
 
 Each skill has its own [semantic version](https://semver.org/) and one git tag per release: `<skill>-v<version>`. Until 2026-12-23 the tags were `<skill>@<framework version>-<revision>`; they still work.
 
+## camunda-8-bpmn-v1.0.0 (2026-12-28)
+
+- First release, checked against Camunda 8.10: executable BPMN diagrams, with BPMN errors against incidents, timers, compensation, messages, variable scopes and changes to processes already running.
+- Same score as without a skill and as with the official `camunda-bpmn`: 100 %, on three cases. 19 % fewer tokens than the official one, in a single run ([results](evals/camunda-8-bpmn/resultados.md)).
+
+## camunda-8-feel-v1.0.0 (2026-12-28)
+
+- First release, checked against Camunda 8.10: FEEL expressions, with what `null` does in each place, missing data, lists, contexts and dates.
+- Same score as without a skill and as with the official `camunda-feel`: 100 %, on two cases. 12 % fewer tokens than the official one, in a single run ([results](evals/camunda-8-feel/resultados.md)).
+
+## camunda-8-process-test-v1.0.0 (2026-12-28)
+
+- First release, checked against Camunda 8.10: Camunda Process Test in Java or JSON, with timers that do not give false greens and a way to prove that the tests fail when they should.
+- Same score as without a skill and as with the official `camunda-process-test`: 100 %, on two cases. 11 % fewer tokens than the official one, in a single run ([results](evals/camunda-8-process-test/resultados.md)). The clock probe for JSON cases was added afterwards and is not measured.
+
+## camunda-8-development-v1.0.0 (2026-12-28)
+
+- First release, checked against Camunda 8.10: choosing between a built-in connector, a template, an SDK connector, a job worker and an AI agent, and what each one needs in production.
+- Same score as without a skill and as with the official `camunda-development`: 100 %, on one case scored blind. 6 % fewer tokens than the official one, in a single run ([results](evals/camunda-8-development/resultados.md)). Two notes were added afterwards and are not measured.
+
 ## git-conventions-v1.0.0 (2026-12-23)
 
 - New version numbers, described at the top of this file. Same instructions and references as `git-conventions@1.0.0-1`.
