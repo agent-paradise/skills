@@ -1,10 +1,10 @@
 ---
 name: likec4-extended
-description: "LikeC4 1.61.1: the official likec4-dsl skill plus a verified layer of small print. Use it when working with .c4/.likec4 files, a LikeC4 config or the likec4 CLI: exact DSL syntax, predicates (*, _, **), views and styles, dynamic views (sequence variant only with leaf elements, no exclude, frame nesting), deployment models and views (groups, includeAncestors, with = navigateTo only), models split across files and projects (ambiguous names, import, include paths), validate/export/build in CI and the likec4/actions action, extend, metadata merging and diffs."
+description: "LikeC4 1.61.1 (also run with 1.62.0): the official likec4-dsl skill plus a verified layer of small print. Use it when working with .c4/.likec4 files, a LikeC4 config, the likec4 CLI, its Vite plugin or its MCP server: exact DSL syntax, predicates (*, _, **), views and styles, dynamic views and sequence limits, deployment models and views (groups, includeAncestors, with), models split across files and projects (ambiguous names, import, include paths), validate/export/build in CI and the likec4/actions action, extend, metadata merging and diffs, and failures that still say Valid (ignored config, views or steps that disappear, exit code 0 on a broken model)."
 license: "MIT (forja layer, see LICENSE); the official likec4-dsl skill and the LikeC4 documentation excerpts are MIT, © Denis Davydkov — see NOTICE.md"
 paths: ["**/*.c4", "**/*.likec4", "**/likec4.config.*", "**/.likec4.config.json", "**/.likec4rc", "**/.github/workflows/*.yml"]
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   framework-version: "1.61.1"
   official-skill: "likec4/likec4/skills/likec4-dsl@v1.61.1"
 ---
@@ -483,13 +483,13 @@ Load a reference file when the task involves the corresponding topic. Claude rea
 
 ## Forja layer: small print verified against the LikeC4 1.61.1 docs
 
-Everything above this section is the official `likec4-dsl` skill, unchanged. This layer adds the details where answers measurably went wrong even with it (blind evals: 36.8 % with the official skill alone, 100 % with this layer, on cases it had not seen). Every fact in `references/forja/` was checked against the official documentation of **LikeC4 1.61.1**, and each section ends with its official URL.
+Everything above this section is the official `likec4-dsl` skill, unchanged. This layer adds the details where answers measurably went wrong even with it (blind evals: 36.8 % with the official skill alone, 100 % with this layer, on cases it had not seen). The facts in `references/forja/` were checked against the official documentation of **LikeC4 1.61.1**, and each section ends with its official URL. What comes from running the tool instead of the docs is marked *observed* and lives in `silent-failures.md`, checked with 1.61.1 and 1.62.0.
 
 ### How to work
 1. Before stating a limit, a flag, a default, an error condition or how something merges, **read the reference for that topic** (table below). Read only the one you need.
 2. When this layer and the guidance above disagree, **this layer wins**: it was checked against the 1.61.1 docs (see *Corrections* below).
 3. If neither this skill nor the docs cover a detail, say that the documentation does not state it, and give the official URL; do not present a guess as a rule. Advice that is yours (for example, "always use full names across files to be safe") is welcome, labelled as advice.
-4. To be sure, run `likec4 validate` (see `references/forja/cli-and-ci.md`) instead of assuming that a model parses.
+4. To be sure, run `likec4 validate` on the whole workspace, without `--file`, instead of assuming that a model parses. **Read its output even if it ends in `✓ Valid`**: some problems are only log lines (see `references/forja/silent-failures.md`).
 
 ### Need… → read
 | You need to… | Read |
@@ -498,14 +498,16 @@ Everything above this section is the official `likec4-dsl` skill, unchanged. Thi
 | Deployment nodes, `instanceOf`, deployment views, `with`, groups, `includeAncestors`, `where` | `references/forja/deployment.md` |
 | Split a model across files or folders, name resolution, projects, `import`, `include.paths`, `exclude` | `references/forja/multi-file-and-projects.md` |
 | `likec4 validate`/`format`/`export`/`gen`/`build` in CI, GitHub Pages, the `likec4/actions` action | `references/forja/cli-and-ci.md` |
+| Trust a green `validate`/`build`/`export`, write a CI check, find out why a view, step or setting disappeared, connect the MCP server, use the Vite plugin or `fromWorkspace`, or work with 1.62.0 | `references/forja/silent-failures.md` |
 | `extend` an element or a relationship, metadata merging, `extend` inside a `diff`, `getMetadata` | `references/forja/extend-metadata-diff.md` |
 
 ### Facts that are often wrong (verified for 1.61.1)
-- **Dynamic views**: `variant sequence` supports only connections between **leaf** elements; `include` is allowed (it also fixes the actor order), **`exclude` is not supported**; only a `parallel` directly inside another `parallel` is forbidden.
-- **Deployment views**: an element `with { … }` supports **only `navigateTo`** (other properties are ignored, and without `navigateTo` it includes nothing) — use `style` rules; relationship `with` works. **Groups exist**, but all members must share the same deployment parent (otherwise an error). Global predicate groups and shared `views` styles are not supported.
+- **Dynamic views**: per the docs, `variant sequence` supports only connections between **leaf** elements (observed: a container alone works, but a container together with one of its descendants loses the step to the container, with `✓ Valid`); `include` is allowed (it also fixes the actor order), **`exclude` is not supported**; only a `parallel` directly inside another `parallel` is forbidden.
+- **Deployment views**: an element `with { … }` supports **only `navigateTo`** (other properties are ignored, and without `navigateTo` it includes nothing; fixed in 1.62.0) — use `style` rules; relationship `with` works. **Groups exist**, but all members must share the same deployment parent. Otherwise the docs promise an error, but the **whole view disappears** and `validate` still says `✓ Valid` (observed). Global predicate groups and shared `views` styles are not supported.
 - **Names**: an element "bubbles" to outer scopes while its name stays **unique**; a name used in two places (`worker` in every service) is ambiguous and cannot be resolved from outside. The target of `extend` is always a full FQN.
 - **Projects**: without a config file everything is the `default` project; a nested project takes its files away from the parent; `import { x } from 'other'` brings only **top-level** elements of the other project.
-- **CLI**: `validate` fails on errors; warnings only fail with `--max-warnings <n>` (use `0` in CI); `--file` limits what is reported, `--project` does not. Node.js 22.23.3+ is required.
+- **CLI**: `validate` fails on errors; warnings only fail with `--max-warnings <n>` (use `0` in CI); `--file` limits what is reported **and the exit code** (an error in another file gives `✓ Valid`), `--project` does not. `build` and `export` can exit 0 on a broken model: validate first (observed). Node.js 22.23.3+ is required.
+- **Config**: one invalid value makes LikeC4 ignore the whole config file, and `validate` still says `✓ Valid`, also with `--max-warnings 0` (observed).
 - **Metadata**: with `extend` in the `model` block, duplicate keys merge into an array with duplicates removed (one remaining value stays a string); inside a `diff`, `extend` **overrides** keys instead. Booleans are accepted and come back as the strings `'true'`/`'false'` from `getMetadata`.
 - **Relationship identity**: source, target, direction, kind and title. `extend a -> b 'title'` without a kind targets the **untyped** relation. Deployment relationships cannot be extended.
 

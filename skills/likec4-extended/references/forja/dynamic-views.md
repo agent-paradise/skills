@@ -109,7 +109,7 @@ Source: https://likec4.dev/dsl/views/dynamic/ (LikeC4 1.61.1)
 ## Variants: diagram vs sequence, and the leaf-only limit
 
 - Two variants: `diagram` (**default**) and `sequence`. Set them with the `variant` property: `variant sequence` (or `variant diagram`).
-- **Sequence works only with leaf elements**: "The sequence variant supports only connections with _leaf_ elements, i.e. elements that do not have any child elements." Before you switch to `variant sequence`, check that every step's source and target has no children. If one is a container (`cloud`, `backend`…), use its leaf children or keep `diagram`.
+- **Sequence works only with leaf elements**: "The sequence variant supports only connections with _leaf_ elements, i.e. elements that do not have any child elements." Before you switch to `variant sequence`, check that every step's source and target has no children. If one is a container (`cloud`, `backend`…), use its leaf children or keep `diagram`. Observed with 1.61.1 and 1.62.0: a container alone does render as an actor; when one of its descendants is also an actor, the step to the container **disappears** and `validate` still says `✓ Valid` (see `silent-failures.md`).
 - Included context elements (`include cloud, ui, backend`) are fine in the `diagram` variant (docs example). In `sequence`, `include` is the way to set actor order (next section).
 
 Source: https://likec4.dev/dsl/views/dynamic/ (LikeC4 1.61.1)

@@ -111,7 +111,7 @@ Source: https://likec4.dev/dsl/deployment/views/ (LikeC4 1.61.1)
 
 ## Deployment view limitations (what is ignored / unsupported)
 
-- Element `with { ... }` supports **only `navigateTo`**. Any other property is **ignored**, and an element `with` **without** `navigateTo` **includes nothing**. Use `style` rules for appearance.
+- Element `with { ... }` supports **only `navigateTo`**. Any other property is **ignored**, and an element `with` **without** `navigateTo` **includes nothing**. Use `style` rules for appearance. Fixed in 1.62.0 (observed): there, `title` and `color` are applied and `navigateTo` is not required.
 - Relationship `with { ... }` **does** work (`include * -> * with { color red }`).
 - **Not supported**: shared styles from the `views` block, global styles (`global style ...`) and global predicate groups.
 - The relationships browser and relationship details popup work on the **logical** model: the browser is available for instances and shows the logical element's relationships; relationships defined in the deployment model are **not** shown in the relationship details popup.
@@ -161,15 +161,15 @@ Source: https://likec4.dev/dsl/deployment/views/ (LikeC4 1.61.1)
 
 ## Groups in deployment views (shared-parent rule)
 
-- `group ['title'] { ... }` draws a boundary around nodes/instances **without changing the deployment model**; accepts `color`, `border`, `opacity`; can be unnamed or nested; contains deployment `include`/`exclude` predicates; same ordering rules as element-view groups.
+- `group ['title'] { ... }` draws a boundary around nodes/instances **without changing the deployment model**; accepts `color`, `border`, `opacity`; can be unnamed or nested; contains deployment `include`/`exclude` predicates; same ordering rules as element-view groups: write the groups **before** the general `include`. After `include prod.**` the group is drawn **empty**, without an error (observed with 1.61.1 and 1.62.0).
 - Unlike element groups, a deployment group is placed **inside the shared visible deployment parent** of its members (including ancestors added by `includeAncestors true`).
-- **All members must share the same deployment parent.** Selecting nodes under different parents is an **error**, even if those parents are not visible or share a common ancestor. Fix: one group per deployment container. This also applies to relationship endpoints and to selections inside nested groups.
+- **All members must share the same deployment parent.** The docs call selecting nodes under different parents an **error**, even if those parents are not visible or share a common ancestor. Observed with 1.61.1 and 1.62.0: `validate` ends in `✓ Valid`, only logs `Cannot place deployment group`, and the **whole view is missing** (see `silent-failures.md`). Fix: one group per deployment container. This also applies to relationship endpoints and to selections inside nested groups.
 - If a parent and its descendants are selected in the same group, the group wraps the parent (hierarchy preserved); the parent is the member checked for the rule.
 - **Not supported inside deployment groups**: shared predicate groups and styles.
 
 ```likec4
 deployment view production {
-  include prod
+  include prod                                       // only the node, not prod.**
   group 'Layer 2' { include prod.app1, prod.app2 }   // both inside prod
   group 'Layer 3' { include prod.api }
 }
@@ -199,6 +199,6 @@ Source: https://likec4.dev/dsl/deployment/views/ (LikeC4 1.61.1)
 - "Overrides are view-local, support selectors and `where` filters, and the last matching navigation override wins": the 1.61.1 deployment docs do not state any of this; they only say element `with` supports `navigateTo` and "the target must be an existing view".
 - "Instance metadata replaces logical metadata **as a whole** when present, otherwise logical metadata is the fallback" and "nested children use the logical child ... metadata": the docs only say "metadata defined in deployment model replaces metadata from the model element"; the fallback and the children's metadata are not documented.
 - The multi-environment example writes `deploymentNode environment { notation "Environment"; style { color gray } }`: the docs never show `;` separators; write properties on separate lines as in the docs.
-- Missing in likec4-dsl and easy to get wrong: an element `with` without `navigateTo` "includes nothing" (not just "ignored"); relationship `with` does work; global predicate groups and `views`-block shared styles are also unsupported; deployment groups must have members with the same deployment parent (error otherwise).
+- Missing in likec4-dsl and easy to get wrong: an element `with` without `navigateTo` "includes nothing" (not just "ignored"); relationship `with` does work; global predicate groups and `views`-block shared styles are also unsupported; deployment groups must have members with the same deployment parent (otherwise the view disappears without an error).
 
 Source: https://likec4.dev/dsl/deployment/model/ and https://likec4.dev/dsl/deployment/views/ (LikeC4 1.61.1)

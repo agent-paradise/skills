@@ -1,7 +1,7 @@
 ---
 type: Resultados
 title: "Resultados de las evals de LikeC4"
-description: "Iteración 1: la skill oficial likec4-dsl sube de 47 % a 69 % (cinco temas por debajo del 80 %). Iteración 2: con la complementaria likec4-1, de 36,8 % a 100 % en cinco casos nuevos a ciegas."
+description: "Iteración 1: la skill oficial likec4-dsl sube de 47 % a 69 % (cinco temas por debajo del 80 %). Iteración 2: con la complementaria likec4-1, de 36,8 % a 100 % en cinco casos nuevos a ciegas. Iteración 4: la 1.1.0 sube de 73,7 % a 95 % en tres casos de fallos que no avisan."
 tags: [likec4, evals, skill]
 sources:
   - { resource: rubrica.md }
@@ -76,3 +76,26 @@ Con el ADR-0034, la oficial y la capa se publican como una sola skill, `likec4-f
 **Veredicto**: la combinada rinde igual que las dos skills por separado; ninguna afirmación falsa en ninguna de las dos. Diferencias menores: en C9 una aplana el `parallel` anidado y la otra usa `parallel → opt → parallel` (las dos válidas); en C10 una usa `style … where tag is #critico` en lugar de `element.tag = #critico` (1 de 2 en código, compensado por el extra).
 
 **Corrección**: el evaluador señaló, con razón, que el punto 4 de C13 estaba mal en la referencia (ver la iteración 2); se corrigió [C13](c13-extend-diff.md). Las dos respuestas ya lo decían bien.
+
+## Iteración 4 (2026-12-30): `likec4-extended` 1.0.0 frente a 1.1.0
+
+La 1.1.0 añade lo observado al ejecutar LikeC4 1.61.1 y 1.62.0 mientras se escribía el curso: fallos que terminan en «Valid» o con código 0. Un subagente que no vio ninguna skill escribió tres casos nuevos (C14 a C16) desde la lista de hechos observados; otro los respondió con la 1.0.0 y otro con la 1.1.0, que además repitió C9 y C10 para ver que no empeora (de la 1.0.0 se usan sus respuestas de la iteración 3). Un evaluador a ciegas puntuó las parejas barajadas y ejecutó con LikeC4 1.61.1 parte del código. Todo en iteracion-4/.
+
+| Caso | 1.0.0 | 1.1.0 | Diferencia |
+|---|---:|---:|---:|
+| [C14](c14-ci-en-verde.md) CI en verde con cosas que faltan | 50 % | 93 % | +43 |
+| [C15](c15-diff-y-borrado.md) aplicar un diff y borrar un elemento | 79 % | 100 % | +21 |
+| [C16](c16-modelo-en-herramientas.md) MCP, script y plugin de Vite | 92 % | 92 % | 0 |
+| **Media de los nuevos** | **73,7 %** | **95 %** | **+21,3** |
+| C9 pago como vista de secuencia (repetido) | 100 % | 100 % | 0 |
+| C10 despliegue en dos entornos (repetido) | 92 % | 100 % | +8 |
+
+**Veredicto**: mejora donde se buscaba y no baja ningún caso. Las tres afirmaciones falsas son de la 1.0.0; la 1.1.0 no tuvo ninguna.
+
+**Límites**: los casos salen de los mismos hechos que se añadieron a la skill, así que miden si los encuentra y los usa, no otros temas; una sola pasada y un solo evaluador. En C16 no mejora: sin la capa nueva ya se deducen las causas, y la 1.1.0 olvidó un `await`.
+
+**Corregido después, sin medir**: el evaluador encontró dos huecos de la 1.1.0, comprobados con las dos versiones y añadidos antes de publicarla: un grupo escrito después de `include prod.**` sale vacío, y `computedModel()` necesita `await`.
+
+**Para la referencia**: C9 (punto 1) y C10 (punto 5) repiten lo que dice la documentación (solo elementos hoja; error si los padres son distintos), y lo observado no coincide. Se dejan como se midieron.
+
+**Coste**: escribir los casos 38.812 tokens; respuestas 80.871 (1.0.0, tres casos) y 100.070 (1.1.0, cinco casos); evaluador 130.514. Total ≈350.000.

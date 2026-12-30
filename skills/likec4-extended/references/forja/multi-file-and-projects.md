@@ -174,7 +174,7 @@ Sources: https://likec4.dev/config/ and https://likec4.dev/config/multi-projects
 
 ## exclude and symlinks
 
-- Default when `exclude` is not given: `["**/node_modules/**"]`. Patterns use **picomatch** syntax. The default applies only when no pattern is given, so if you set `exclude`, list `"**/node_modules/**"` yourself if you still need it.
+- Default when `exclude` is not given: `["**/node_modules/**"]`. Patterns use **picomatch** syntax. The default applies only when no pattern is given, according to the docs. Observed with 1.61.1 and 1.62.0: `node_modules` is skipped anyway, so there is no need to repeat it.
 - Symlinks to shared files (`cloud/specs.c4 -> ../shared/specs.c4`) are a documented alternative, but the docs say `include` is "generally preferred over symlinks as it's more portable and easier to manage".
 
 Sources: https://likec4.dev/config/ and https://likec4.dev/config/multi-projects/ (LikeC4 1.61.1)

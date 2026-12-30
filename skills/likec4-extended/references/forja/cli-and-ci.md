@@ -42,6 +42,8 @@ Checks syntax and semantic errors **and layout drift** (manual layouts that no l
 | `--max-warnings N` | fail when there are **more than N** warnings; `0` fails on any warning (default: unlimited) |
 | `--json` | JSON with `valid`, `errors`, `warnings`, `maxWarnings`, `stats` (error and warning counts) |
 
+- `--file` also changes the verdict: with an error in another file, it prints the error and then `✓ Valid`, exit 0 (observed). Do not use it as the CI check.
+- A broken config, a misplaced deployment group and a lost sequence step do not count as errors or warnings (observed): add the `grep` of `silent-failures.md` to CI.
 - Exit `0` when valid; exit `1` when there are errors, or more warnings than `--max-warnings` allows.
 - Without `--max-warnings`, warnings are printed but never fail the check.
 - Each JSON error/warning has `message`, `file`, `line`, `range`.

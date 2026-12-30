@@ -10,7 +10,7 @@ Coding agents already know the basics of popular frameworks. Where they go wrong
 
 | Skill | For | Includes the official skill | Blind evals |
 |---|---|---|---|
-| [`likec4-extended`](skills/likec4-extended/) | [LikeC4](https://likec4.dev) 1.61.1 (architecture as code) | yes: `likec4-dsl` from `likec4/likec4` at `v1.61.1`, plus a verified layer | official skill alone 36.8 % → with our layer 100 % ([results](evals/likec4-extended/resultados.md)) |
+| [`likec4-extended`](skills/likec4-extended/) | [LikeC4](https://likec4.dev) 1.61.1 (architecture as code) | yes: `likec4-dsl` from `likec4/likec4` at `v1.61.1`, plus a verified layer | official skill alone 36.8 % → with our layer 100 %; 1.1.0 against 1.0.0 on failures that still say Valid, 73.7 % → 95 % ([results](evals/likec4-extended/resultados.md)) |
 | [`archunit`](skills/archunit/) | [ArchUnit](https://www.archunit.org) 1.5.x (current 1.5.1), architecture tests in Java | no official skill exists: forged from scratch | no skill 81.6 % → with the skill 93.0 % on unseen cases ([results](evals/archunit/resultados.md)) |
 | [`lombok`](skills/lombok/) | [Project Lombok](https://projectlombok.org) 1.18.x (current 1.18.48) | no official skill exists: forged from scratch | no skill 89.0 % → with the skill 97.3 % on unseen cases ([results](evals/lombok/resultados.md)) |
 | [`camunda-8`](skills/camunda-8/) | [Camunda](https://docs.camunda.io/docs/8.10/) 8.10: job leasing, starter upgrade, instance migration, centralized secrets | no: the official skills were measured and did not help (91.1 % without them, 87.5 % with them) | no skill 71.4 % → with the skill 94.3 % on unseen cases, **with one case worse** (93 % → 86 %) ([results](evals/camunda-8/resultados.md)) |

@@ -130,13 +130,13 @@ Source: https://likec4.dev/dsl/diff/ (LikeC4 1.61.1)
 
 - Removing a relationship matches it by source, target, kind, title and direction (same identity as `extend`).
 - Removing an element removes its descendants and all their relationships.
-- **Validation errors**: a removed element/relationship that does not exist (for example, the model changed after the diff was written); an added element that already exists; removing elements added by a diff; extending relationships (remove it and add a new one instead); a dynamic view id already in use. A diff with errors cannot be applied.
+- **Validation errors**: a removed element/relationship that does not exist (for example, the model changed after the diff was written); an added element that already exists; removing elements added by a diff; extending relationships (remove it and add a new one instead); a dynamic view id already in use (observed: `validate` does **not** report this one; it appears when you apply the diff, with the files already written). A diff with errors cannot be applied.
 - **Overlaps** (warnings, never resolved automatically): both remove or both add the same element/relationship; same metadata key set to different values; one removes an element the other extends, relates to or adds children to; one uses an element only the other adds.
 - Views can reference elements added by a diff: in the "as is" model those references are ignored. A view scoped (`view of`) to an element added by a diff exists only in the "to-be" state.
 - Where apply writes: a relationship goes to the `model` block that defines the root element of its source; new root elements go to the `model` block with the most root elements; dynamic views move into a `views` block. Views scoped to removed elements and dynamic steps with removed elements are removed too.
 - Apply deletes the title, the description, the comments of the diff and the comment lines right above it; only comments inside the braces of an added element survive.
 - Apply never changes other diffs: if it breaks one, the result names it. Safe delete never changes references in diffs either: the dry run lists them.
-- Compare modes: **As-is**, **Changes** (added green, removed red and faded, modified orange), **To-be**; all share one layout. A dynamic view of a diff appears under **In this diff**, its URL carries `?diff=`, its **As-is** is empty, and **Changes** is the default.
+- Compare modes: **As-is**, **Changes** (added green, removed red and faded, modified orange), **To-be**; all share one layout. A dynamic view of a diff appears under **In this diff** (observed: in 1.61.1 it is not listed and does not open in `likec4 start`, only in the built site; it opens in 1.62.0), its URL carries `?diff=`, its **As-is** is empty, and **Changes** is the default.
 - A static build (`likec4 build`) includes the diffs of its sources; to build without a diff, exclude its file in the project config. Views that reference elements added by an excluded diff become invalid.
 - Safe delete exits with 1 if errors remain in changed files or new errors appear in other files (for example, in diffs), and also if the element or the diff does not exist. MCP tools: `removal-impact`, `list-diffs`.
 
@@ -168,6 +168,6 @@ Source: https://likec4.dev/tooling/model-api/reference/ (LikeC4 1.61.1)
 - **Identity is incomplete** ("source + target + kind (+ title when needed)"): the docs also list **direction** (`->` or `<->`), and the title always counts when specified; no title equals `""`.
 - **"Duplicate keys become arrays"** (SKILL.md, quick reference): only partly true. Duplicate values are de-duplicated, a single unique value stays a string, and inside a `diff` "an `extend` ... overrides metadata keys instead".
 - **Metadata value types** (references/model.md: "value is string or array of strings"): the DSL also accepts booleans (`true`/`false`), which the Model API returns as the strings `'true'`/`'false'`.
-- **`safe-delete --scoped-views`** (references/diffs.md): the 1.61.1 diff page documents only `--dry-run`, `--orphans` and `--dynamic-steps`; it says views scoped to a removed element are removed "only on request" but names no flag. Check `likec4 safe-delete --help` before relying on it.
+- **`safe-delete --scoped-views`** (references/diffs.md): the 1.61.1 diff page documents only `--dry-run`, `--orphans` and `--dynamic-steps`; it says views scoped to a removed element are removed "only on request" but names no flag. The flag exists in 1.61.1 and 1.62.0 (observed in `safe-delete --help`). Without `--dynamic-steps`, the steps that use the element stay and the model is left broken (see `silent-failures.md`).
 
 Source: https://likec4.dev/dsl/diff/ (LikeC4 1.61.1)

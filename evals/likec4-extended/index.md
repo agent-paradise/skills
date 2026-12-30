@@ -12,7 +12,7 @@ status: draft
 # Evals de LikeC4
 
 - [Rúbrica](rubrica.md)
-- [Resultados](resultados.md) (iteración 1: la oficial sube 21,9 puntos, pero se queda en el 69 %; iteración 2: con `likec4-1`, del 36,8 % al 100 %)
+- [Resultados](resultados.md) (iteración 1: la oficial sube 21,9 puntos, pero se queda en el 69 %; iteración 2: con `likec4-1`, del 36,8 % al 100 %; iteración 4: la 1.1.0, del 73,7 % al 95 % en fallos que no avisan)
 
 ## Casos
 
@@ -31,5 +31,8 @@ status: draft
 | [C11](c11-proyectos-compartidos.md) | Iteración 2: un proyecto por equipo con la especificación compartida | config/index, config/multi-projects, dsl/references, tooling/cli |
 | [C12](c12-pipeline-publicar.md) | Iteración 2: pipeline que valida en cada PR y publica en GitHub Pages | tooling/cli, tooling/github, guides/publish, guides/validate-your-model |
 | [C13](c13-extend-diff.md) | Iteración 2: un diff que añade fidelización y retira las notificaciones por correo | dsl/diff, dsl/extend, tooling/cli |
+| [C14](c14-ci-en-verde.md) | Iteración 4: CI en verde con cosas que faltan | [hechos observados](hechos-observados.md) |
+| [C15](c15-diff-y-borrado.md) | Iteración 4: aplicar un diff y borrar un elemento | [hechos observados](hechos-observados.md) |
+| [C16](c16-modelo-en-herramientas.md) | Iteración 4: MCP, script con la API del modelo y plugin de Vite | [hechos observados](hechos-observados.md) |
 
-Resultados de las tres iteraciones en [resultados.md](resultados.md); la iteración 3 repite C9 a C13 con la combinada `likec4-forja` (iteracion-3/).
+Resultados de las cuatro iteraciones en [resultados.md](resultados.md); la iteración 3 repite C9 a C13 con la combinada `likec4-forja` (iteracion-3/).
