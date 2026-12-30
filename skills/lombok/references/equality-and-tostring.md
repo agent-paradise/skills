@@ -164,5 +164,5 @@ Source: https://projectlombok.org/features/ToString (Lombok 1.18.48)
 
 ## Beyond the Lombok docs
 - (Not from the Lombok docs) On JPA entities, avoid including lazy associations or collections in `equals`/`hashCode`/`toString`: it can trigger lazy loading or infinite recursion through bidirectional relations. Prefer `onlyExplicitlyIncluded = true` with an identifier or business key.
-- (Not from the Lombok docs) Exclude secrets (passwords, tokens) from `toString` with `@ToString.Exclude`, since it often ends up in logs.
+- (Not from the Lombok docs) Keep secrets and personal data out of `toString`, since it often ends up in logs. Prefer `onlyExplicitlyIncluded = true` over `@ToString.Exclude`: with exclusions, a field added later is printed until somebody notices. More in `silent-failures.md`.
 - (Not from the Lombok docs) Objects used as `HashMap` keys or `HashSet` elements must not change the fields used in `hashCode` while they are stored.

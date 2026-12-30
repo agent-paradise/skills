@@ -17,7 +17,7 @@ Read this when you write a custom exception with Lombok, throw checked exception
 Put it on your own exception types (classes that extend `Exception` or anything else inheriting from `Throwable`). It generates up to 4 constructors:
 - `MyException()`: no message, no cause.
 - `MyException(String message)`: the message, no cause.
-- `MyException(Throwable cause)`: the cause (message: see the contradiction below).
+- `MyException(Throwable cause)`: the cause, and its message (observed; the page contradicts itself, see below).
 - `MyException(String message, Throwable cause)`: the full constructor.
 
 Each constructor forwards to the full one. The full one calls `super(message);` and then `super.initCause(cause);` if the cause is not null. Any constructor you write by hand is not generated. The docs: "There are few reasons *not* to put this annotation on all your custom exceptions."
@@ -43,7 +43,7 @@ throw new OrderNotFoundException("Order 42 not found", ioException);
 - **Cause-only constructor and message: the page contradicts itself.**
   - The overview list says the cause-only constructor "will copy the message from the cause, if there is one", and the "Vanilla Java" example shows `this(cause != null ? cause.getMessage() : null, cause);`.
   - The small print says the opposite: normally `super(cause)` sets the message to the cause's message, "however, lombok does not do this - it leaves the exception as having no message at all", because inheriting the message "is fundamentally wrong".
-  - The overview and code example are the more specific statement of what is generated; the small print is the "second slight functional difference". Do not rely on either: if the message matters, use the `(String message, Throwable cause)` constructor explicitly, or verify with delombok.
+  - **Observed by running 1.18.48: the overview is right**, the message is copied from the cause (`disk`, where `new RuntimeException(cause)` gives `java.io.IOException: disk`). If the message matters, still prefer the explicit `(String message, Throwable cause)` constructor.
 
 ### Config keys
 | Key | Default | Effect |

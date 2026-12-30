@@ -1,16 +1,16 @@
 ---
 name: lombok
-description: "Lombok 1.18.x (current 1.18.48) small print: what each annotation generates, since-versions, experimental status, lombok.config keys, Maven/Gradle setup (JDK 23+), builders, @Jacksonized, equals/hashCode, logging, Spring/JPA. Use it whenever Java code, a pom or a lombok.config uses Lombok."
+description: "Lombok 1.18.x (current 1.18.48) small print: what each annotation generates, since-versions, experimental status, lombok.config keys, Maven/Gradle setup (JDK 23+), builders, @Jacksonized, equals/hashCode, logging, Spring/JPA, and mistakes that compile (null fields, personal data in toString, ignored config). Use it whenever Java code, a pom or a lombok.config uses Lombok."
 license: "MIT (skill text, see LICENSE); Lombok documentation excerpts are MIT, © The Project Lombok Authors — see NOTICE.md"
 paths: ["**/*.java", "**/pom.xml", "**/build.gradle", "**/build.gradle.kts", "**/lombok.config"]
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   framework-version: "1.18.48"
 ---
 
 # Lombok 1.18
 
-Lombok generates code at compile time from annotations. You already know the basics well; where answers go wrong is the **small print**: since which version something exists, which package it lives in today, whether it is experimental, what exactly it requires, and which values a config key accepts. Every fact in `references/` was checked against the official documentation of **Lombok 1.18.48**, and each section ends with its official URL.
+Lombok generates code at compile time from annotations. You already know the basics well; where answers go wrong is the **small print**: since which version something exists, which package it lives in today, whether it is experimental, what exactly it requires, and which values a config key accepts. Every fact in `references/` was checked against the official documentation of **Lombok 1.18.48**, and each section ends with its official URL. The exception is `references/silent-failures.md`: behaviour observed by running that version.
 
 ## How to work
 1. Before stating a version, package, requirement, default or config value, **read the reference for that topic** (table below). Read only the one you need; each is self-contained.
@@ -31,6 +31,7 @@ Lombok generates code at compile time from annotations. You already know the bas
 | `@Slf4j`, `@Log4j2`, `@CustomLog` and the other loggers | `references/logging.md` |
 | Any experimental feature and its status, `@UtilityClass`, `@Delegate`, `onX`, `val`/`var` | `references/experimental-and-misc.md` |
 | Lombok with Spring beans, JPA entities, Jackson, MapStruct | `references/spring-jpa-jackson.md` |
+| **Review** Lombok code, or explain a `null`, a lost field, personal data in a log or a `lombok.config` with no effect | `references/silent-failures.md` |
 
 ## Facts that are often wrong (verified for 1.18.48)
 - **Current version: 1.18.48.** When writing a dependency, use it or the version the project's parent/BOM already manages; do not invent one.
@@ -46,4 +47,6 @@ Lombok generates code at compile time from annotations. You already know the bas
 2. **Inheritance → `@SuperBuilder` on every class of the hierarchy**, never mixed with `@Builder`; `toBuilder = true` on all or none. Frameworks still need their own no-args constructor.
 3. **Subclasses → always set `callSuper`** on `@EqualsAndHashCode` (or the config key). If you write `equals` by hand, also write `canEqual` and `hashCode`.
 4. **Never parse `toString()` output**; its format may change between versions.
-5. **Experimental features are opt-in**: say they are experimental, and prefer the stable alternative when one exists.
+5. **Personal data or secrets → `@ToString(onlyExplicitlyIncluded = true)`**, not a list of exclusions. Check also `@Data`, records, containing objects and logs that write the value directly.
+6. **It compiles ≠ it works**: several mistakes give no error. When reviewing, go through the checklist in `references/silent-failures.md`.
+7. **Experimental features are opt-in**: say they are experimental, and prefer the stable alternative when one exists.

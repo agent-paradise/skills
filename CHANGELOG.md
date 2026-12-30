@@ -2,6 +2,12 @@
 
 Each skill has its own [semantic version](https://semver.org/) and one git tag per release: `<skill>-v<version>`. Until 2026-12-23 the tags were `<skill>@<framework version>-<revision>`; they still work.
 
+## lombok-v1.1.0 (2026-12-30)
+
+- New reference, `silent-failures.md`: mistakes that compile, usually without a warning, observed by running Lombok 1.18.48. It covers personal data in `toString()` (also in the generated builder's), `@NonNull` on a field with `@Builder` on a constructor, `toBuilder` on the parent only, dependencies that are not `final`, `lombok.config` changes with no effect, `@Delegate` and fluent accessors, with a review checklist.
+- Corrected where the docs and Lombok differ or say nothing: `lombok.addLombokGeneratedAnnotation` is already `true` by default, the message of a `@StandardException` built from a cause, and `@Delegate` with a method of your own. For `toString()`, the advice is now to list what is included, not what is excluded.
+- Blind evals against 1.0.0: 93.3 % → 100 % on three new cases, in a single run ([results](evals/lombok/resultados.md)). A small gain: it comes from one case. The note about the builder's `toString()` was added afterwards and is not measured.
+
 ## likec4-extended-v1.1.0 (2026-12-30)
 
 - New reference, `silent-failures.md`: problems that still end in `✓ Valid` or exit code 0, observed by running LikeC4 1.61.1 and 1.62.0. It covers an invalid config that is ignored as a whole, deployment views and sequence steps that disappear, `validate --file`, `build` and `export` on a broken model, diffs, `safe-delete`, the Model API, the MCP server in Claude Code and the Vite plugin, with a CI step that catches the first three.

@@ -171,7 +171,7 @@ Status: experimental since v1.18.2; `toBuilder` and limited customization since 
 - **Types only** (not constructors or methods).
 - **Every superclass** must also have `@SuperBuilder`.
 - **Not compatible with `@Builder`.**
-- `toBuilder = true` requires `toBuilder = true` on **all superclasses**.
+- `toBuilder = true` requires `toBuilder = true` on **all superclasses**. The opposite mistake is silent (observed): with it on the parent only, `child.toBuilder().build()` compiles and returns a **parent**.
 - `lombok.builder.className` must be **the same for the whole hierarchy**.
 
 Generated per annotated class: a **protected constructor taking the builder** (sets the fields from it), and **two builder classes**: abstract `FoobarBuilder` and concrete `FoobarBuilderImpl`, with heavy generics to avoid casts. Supports `@Singular` and `@Builder.ObtainVia` on fields.

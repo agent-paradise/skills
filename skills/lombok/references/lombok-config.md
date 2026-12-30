@@ -76,7 +76,7 @@ Source: https://projectlombok.org/features/configuration (Lombok 1.18.48)
 | `config.stopBubbling` | not set | `true`: do not read `lombok.config` files in parent directories. |
 | `lombok.addNullAnnotations` | none added | Add nullity annotations where it makes sense: return of generated `toString` and `withX` (never null), the parameter of generated `equals` (may be null), and more. Value: a flavor (below). Since 1.18.12. |
 | `lombok.checkReturnValueAnnotation` | none | Annotate generated methods whose result must not be discarded (`withX` methods, `@Builder`'s `build()`). Flavors: `lombok` (`@lombok.CheckReturnValue`) and `androidx` (`@androidx.annotation.CheckResult`). Static analysis tools (IntelliJ, Error Prone, SpotBugs) then warn when callers ignore the result. A future release may make `lombok` the default. Since 1.18.48. |
-| `lombok.addLombokGeneratedAnnotation` | not set | `true`: add `@lombok.Generated` to all generated nodes where possible. JaCoCo has built-in support; also useful for other style checkers and code coverage tools. |
+| `lombok.addLombokGeneratedAnnotation` | `true` (from `lombok.jar config -g --verbose`; the docs give no default) | `true`: add `@lombok.Generated` to all generated nodes where possible. JaCoCo has built-in support; also useful for other style checkers and code coverage tools. |
 | `lombok.addSuppressWarnings` | `true` (adds `@SuppressWarnings("all")`) | `false`: stop adding it, useful with static analyzers such as Checker Framework. |
 | `lombok.extern.findbugs.addSuppressFBWarnings` | not set | `true`: add `@SuppressFBWarnings`; FindBugs must be on the compile classpath. |
 | `lombok.copyableAnnotations` | empty list | List (`+=`) of fully qualified annotation types copied from the field to the generated getter, setter parameter, constructor parameter. Popular nullable/nonnull annotations are already copied out of the box. |
@@ -108,7 +108,7 @@ A starting point for the root of an application repository. Every key and value 
 # This is the root: ignore lombok.config files in parent directories (developer home, CI workspace).
 config.stopBubbling = true
 
-# Mark all generated code with @lombok.Generated: JaCoCo has built-in support for it, and other coverage and style tools can use it.
+# Mark all generated code with @lombok.Generated, which JaCoCo skips. Already the default in 1.18.48; written here to make it explicit.
 lombok.addLombokGeneratedAnnotation = true
 
 # Warn on build() / withX() results that are thrown away (catches "built but never used" bugs). Lombok >= 1.18.48 only.
@@ -222,5 +222,6 @@ Source: https://github.com/projectlombok/lombok/blob/b48657c83ce44d027984f539bd3
 
 - (Not from the Lombok docs) `lombok.config` is read at compile time from the source directories, so commit it to version control; it is not packaged into the jar and has no effect at runtime.
 - (Not from the Lombok docs) Nullity annotation flavors refer to annotations from third-party libraries; that library must be on the compile classpath, or the generated code does not compile.
-- (Not from the Lombok docs) Changing `lombok.config` may not trigger recompilation in incremental builds or IDEs; do a clean build after editing it.
+- (Not from the Lombok docs) Changing `lombok.config` does not trigger recompilation in Maven (observed), and may not in other incremental builds or IDEs; do a clean build after editing it.
+- (Not from the Lombok docs) A misspelled key only prints `Unknown key '...'`; the build passes and the key is ignored.
 - (Not from the Lombok docs) Do not set `lombok.accessors.fluent` or `lombok.accessors.chain` project-wide unless every framework in use (bean mappers, JPA providers, template engines) accepts non-JavaBean accessors.

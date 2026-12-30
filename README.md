@@ -36,10 +36,10 @@ npx skills add agent-paradise/skills --skill lombok -g   # or for your user
 
 Or copy the folder by hand, for example `skills/likec4-extended/` to `.claude/skills/likec4-extended/` in your project. The folder name must stay the same as the `name` in `SKILL.md`.
 
-To pin a version, use the release tags (see [Versions](#versions)): `git clone --depth 1 --branch lombok-v1.0.0 https://github.com/agent-paradise/skills` and copy the skill from there. In a team, [APM](https://microsoft.github.io/apm/) does it for you and records the exact commit in a lockfile:
+To pin a version, use the release tags (see [Versions](#versions)): `git clone --depth 1 --branch lombok-v1.1.0 https://github.com/agent-paradise/skills` and copy the skill from there. In a team, [APM](https://microsoft.github.io/apm/) does it for you and records the exact commit in a lockfile:
 
 ```sh
-apm install agent-paradise/skills/skills/lombok#lombok-v1.0.0 --target claude
+apm install agent-paradise/skills/skills/lombok#lombok-v1.1.0 --target claude
 apm outdated                                      # is there a newer version?
 ```
 

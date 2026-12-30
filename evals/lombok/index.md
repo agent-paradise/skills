@@ -13,7 +13,12 @@ Casos para medir si la skill `lombok-1` mejora las respuestas, con código real 
 * [C9 · @Value y un build() escrito a mano en un objeto valor](c9-value-build-propio.md) - DatosPersonales valida en su build(): pasar a @Value y el hueco del constructor del paquete.
 * [C10 · @Singular en la lista de tarjetas del agregado Cliente](c10-singular-agregado.md) - Nombres en español, lista inmutable y métodos de negocio que la modifican.
 * [C11 · @Qualifier y @Value con @RequiredArgsConstructor en un worker de Camunda](c11-qualifier-requiredargs.md) - copyableAnnotations, onConstructor y el nombre del logger.
+* [C12 · Datos personales en los logs](c12-datos-personales-en-tostring.md) - toString con exclude, un evento que contiene la entidad, un record, un log y un mensaje de error.
+* [C13 · Un lombok.config que no hace nada](c13-config-sin-efecto.md) - Una errata en la clave, una compilación sin clean y la clave de JaCoCo.
+* [C14 · Compila, pero falla al ejecutar](c14-compila-pero-falla.md) - @NonNull con @Builder en el constructor, toBuilder solo en el padre, @Delegate y una dependencia sin final.
 
 C1 y C2 son casos de control (100 % sin skill): no cuentan en la media, solo comprueban que la skill no empeora nada.
 
 C9 a C11 son de la iteración 2: escritos después de la skill, sin que ella los haya visto, y puntuados por un evaluador independiente a ciegas.
+
+C12 a C14 son de la iteración 3: comparan la versión 1.0.0 de la skill con la 1.1.0.

@@ -79,3 +79,17 @@ Tres casos escritos después de la skill, que ella no había visto ([C9](c9-valu
 **Lo que dicen los evaluadores**: con skill, las respuestas se ciñen más a la documentación (recomendación oficial de `lombok.singular.auto = false`, `onConstructor_` como «apaño» que puede desaparecer, aviso si ya existe el campo del logger) y separan lo que es de Spring o consejo propio. Sin skill, en C10 avisa de algo práctico que la de skill solo deja en el código: al quitar `@Builder.Default`, el `@NoArgsConstructor` deja la lista a `null`.
 
 **Lectura**: el umbral de +15 se fijó con casos elegidos donde el modelo fallaba; con casos nuevos al azar, buena parte del lombok corriente ya lo sabe y el margen solo aparece en la letra pequeña. Junto con la iteración 1 (+23 en C3 a C8), la skill mejora de forma medible sin empeorar nada; no hay ningún fallo de la skill que corregir en `references/`. Límites: tres casos, un solo evaluador por caso y la rúbrica sigue teniendo techo. Las respuestas, las evaluaciones y la clave quedaron en el scratchpad de la sesión (no se guardan en el repositorio).
+
+## 1.0.0 frente a 1.1.0 (iteración 3, 2026-12-30): fallos que compilan sin avisar
+Tres casos nuevos ([C12](c12-datos-personales-en-tostring.md), [C13](c13-config-sin-efecto.md), [C14](c14-compila-pero-falla.md)). Un subagente (Opus) con la 1.0.0 y otro con la 1.1.0 respondieron los tres, sin ejecutar código; un tercero puntuó las respuestas barajadas a ciegas, compilando lo dudoso con la 1.18.48. La clave se abrió después.
+
+| Caso | 1.0.0 | 1.1.0 | Diferencia |
+|---|---:|---:|---:|
+| C12 Datos personales en los logs | 100 % | 100 % | 0 |
+| C13 Un `lombok.config` que no hace nada | 80 % | 100 % | +20 |
+| C14 Compila, pero falla al ejecutar | 100 % | 100 % | 0 |
+| **Media** | **93,3 %** | **100 %** | **+6,7** |
+
+**Lectura**: la mejora es pequeña. El modelo ya encuentra casi todos estos fallos si se le pide que revise; la diferencia medida sale de un dato que la 1.0.0 daba mal, el valor por defecto de `lombok.addLombokGeneratedAnnotation`, que llevó a una afirmación falsa. En C12, la 1.0.0 no dijo que `@ToString` no vale en un `record`; en cambio, vio que el `toString()` del builder también escribe los datos, cosa que la 1.1.0 no recogía. Se comprobó y se añadió después: **esa nota no está medida**.
+
+**Límites**: tres casos, una sola pasada, un evaluador, y los casos los escribió la misma sesión que la referencia. El tope del 100 % oculta diferencias. No se ha medido el caso más interesante: si la skill evita estos fallos al **escribir** código, sin que nadie pida revisarlo. Coste: ≈91.000 tokens con la 1.0.0, ≈66.000 con la 1.1.0 y ≈65.000 el evaluador.

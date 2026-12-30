@@ -128,7 +128,7 @@ public class Names {
 Options: `types` (delegate the public methods of these types instead of the field's type; they need not be supertypes of the field) and `excludes` (skip all public methods of these types and their supertypes).
 
 Small print:
-- All computed methods are copied **even if you wrote them yourself**, causing duplicate-method errors. Exclude them with `excludes=` (typically a private inner interface with the signatures you implement by hand).
+- All computed methods are copied **even if you wrote them yourself**, causing duplicate-method errors. Exclude them with `excludes=` (typically a private inner interface with the signatures you implement by hand). Observed in 1.18.48: a method of yours with the **same signature** wins and compiles without `excludes`; use `excludes` anyway, it is the documented way.
 - `types`/`excludes` cannot take generics (Java limitation); use private inner interfaces or classes that extend the generic type.
 - Not allowed on static fields or methods.
 - Recursive delegation (delegated/excluded types that themselves contain `@Delegate`) is an error.
